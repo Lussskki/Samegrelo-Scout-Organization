@@ -1,7 +1,7 @@
 import { useState } from 'react'
 
 import PageHero from '../../site/components/PageHero'
-import { extractIbanValue } from '../../site/helpers'
+import { extractIbanValue, tidyText } from '../../site/helpers'
 import { useSite } from '../../site/SiteContext'
 
 export default function SupportPage() {
@@ -25,9 +25,9 @@ export default function SupportPage() {
       <section className="s-section s-wrap">
         <div className="s-donate">
           <h2>{t('donation')}</h2>
-          <p className="s-iban">{donation.iban}</p>
+          <p className="s-iban">{tidyText(donation.iban)}</p>
           <p>{t('recipient')}</p>
-          <p>{donation.text}</p>
+          <p>{tidyText(donation.text)}</p>
           <button type="button" className="s-btn s-btn--primary" onClick={copyIban}>{text.copyIban}</button>
           <p className="s-copy-state" aria-live="polite">{copyState}</p>
         </div>

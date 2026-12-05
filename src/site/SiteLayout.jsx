@@ -7,6 +7,7 @@ import Header from './components/Header'
 import BackToTop from './components/BackToTop'
 import { SiteContext } from './SiteContext'
 import { ui } from './ui'
+import { tidyText } from './helpers'
 import './styles/site.css'
 
 const LANG_STORAGE_KEY = 'scouts-lang'
@@ -85,7 +86,7 @@ export default function SiteLayout() {
       lang,
       setLang,
       langContent,
-      t: (key) => langContent[key] ?? content.translations.ka[key] ?? '',
+      t: (key) => tidyText(langContent[key] ?? content.translations.ka[key] ?? ''),
       text: ui[lang],
     }
   }, [content, lang])

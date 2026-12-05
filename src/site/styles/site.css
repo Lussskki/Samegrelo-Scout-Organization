@@ -1,6 +1,6 @@
 /* ==========================================================
-   Scouts of Samegrelo — light theme
-   Light background, scout purple as the accent colour.
+   Scouts of Samegrelo, warm scouting theme
+   Parchment background, forest green and campfire ochre accents.
    All public-site classes start with "s-" so they never clash
    with the admin panel styles.
    ========================================================== */
@@ -8,19 +8,25 @@
 @import './fonts.css';
 
 :root {
-  --s-brand: #4b2683;
-  --s-brand-dark: #351a5e;
-  --s-brand-soft: #efe9f8;
-  --s-gold: #f2b632;
-  --s-ink: #1e1b26;
-  --s-muted: #5f5a6b;
-  --s-line: #e7e2ef;
-  --s-bg: #ffffff;
-  --s-tint: #f7f5fb;
-  --s-radius: 16px;
-  --s-radius-sm: 10px;
-  --s-shadow: 0 10px 30px rgba(36, 21, 64, 0.08);
-  --s-shadow-hover: 0 16px 40px rgba(36, 21, 64, 0.14);
+  /* warm scouting palette: forest green, campfire ochre, parchment and bark brown */
+  --s-brand: #2f5233;
+  --s-brand-dark: #1f3823;
+  --s-brand-soft: #dcdcb8;
+  --s-gold: #d08a2c;
+  --s-gold-hover: #e09d3d;
+  --s-rust: #a5481f;
+  --s-ink: #2b2118;
+  --s-muted: #6b5a48;
+  --s-line: #d3c09a;
+  --s-bg: #ece0c5;
+  --s-tint: #e2d2ae;
+  --s-surface: #f3e9d2;
+  --s-on-dark: #f3e6c8;
+  --s-bark: #2e241a;
+  --s-radius: 0;
+  --s-radius-sm: 0;
+  --s-shadow: 0 6px 18px rgba(46, 36, 26, 0.12);
+  --s-shadow-hover: 0 12px 28px rgba(46, 36, 26, 0.2);
   --s-header-h: 72px;
   --s-font: 'Noto Sans Georgian', system-ui, -apple-system, 'Segoe UI', sans-serif;
 }
@@ -128,7 +134,7 @@ body {
   justify-content: center;
   gap: 8px;
   padding: 10px 20px;
-  border-radius: 999px;
+  border-radius: 0;
   border: 2px solid transparent;
   font-weight: 600;
   font-size: 0.95rem;
@@ -143,7 +149,7 @@ body {
 
 .site .s-btn--primary {
   background: var(--s-brand);
-  color: #fff;
+  color: var(--s-on-dark);
 }
 
 .site .s-btn--primary:hover {
@@ -161,7 +167,7 @@ body {
 }
 
 .site .s-btn--light {
-  background: #fff;
+  background: var(--s-surface);
   color: var(--s-brand);
 }
 
@@ -184,7 +190,7 @@ body {
   position: sticky;
   top: 0;
   z-index: 50;
-  background: #fff;
+  background: var(--s-surface);
   border-bottom: 1px solid var(--s-line);
 }
 
@@ -221,7 +227,7 @@ body {
   gap: 4px;
   padding: 8px 12px;
   border: 0;
-  border-radius: var(--s-radius-sm);
+  border-radius: 0;
   background: none;
   color: var(--s-ink);
   font-weight: 500;
@@ -245,9 +251,9 @@ body {
   left: 0;
   min-width: 180px;
   padding: 8px;
-  background: #fff;
+  background: var(--s-surface);
   border: 1px solid var(--s-line);
-  border-radius: var(--s-radius-sm);
+  border-radius: 0;
   box-shadow: var(--s-shadow);
 }
 
@@ -270,9 +276,9 @@ body {
 .site .s-lang,
 .site .s-burger {
   border: 1px solid var(--s-line);
-  background: #fff;
+  background: var(--s-surface);
   color: var(--s-ink);
-  border-radius: var(--s-radius-sm);
+  border-radius: 0;
   padding: 6px 10px;
   font-weight: 600;
   font-size: 0.85rem;
@@ -292,7 +298,7 @@ body {
   min-height: min(78svh, 680px);
   display: flex;
   align-items: flex-end;
-  color: #fff;
+  color: var(--s-on-dark);
   overflow: hidden;
   background: var(--s-brand-dark);
 }
@@ -311,7 +317,7 @@ body {
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, rgba(20, 10, 38, 0.1) 0%, rgba(20, 10, 38, 0.72) 100%);
+  background: linear-gradient(180deg, rgba(28, 22, 14, 0.1) 0%, rgba(28, 22, 14, 0.72) 100%);
 }
 
 .s-hero-inner {
@@ -325,7 +331,7 @@ body {
 }
 
 .site .s-hero h1 {
-  color: #fff;
+  color: var(--s-on-dark);
   font-size: clamp(2.2rem, 6vw, 4rem);
 }
 
@@ -333,7 +339,7 @@ body {
   display: inline-block;
   margin-bottom: 12px;
   padding: 4px 12px;
-  border-radius: 999px;
+  border-radius: 0;
   background: var(--s-gold);
   color: var(--s-ink);
   font-weight: 700;
@@ -343,7 +349,7 @@ body {
 .site .s-hero-text {
   margin-top: 16px;
   font-size: 1.15rem;
-  color: rgba(255, 255, 255, 0.92);
+  color: rgba(243, 230, 200, 0.92);
 }
 
 .s-hero-actions {
@@ -358,7 +364,7 @@ body {
   position: relative;
   padding-block: 72px 48px;
   background: var(--s-brand-dark);
-  color: #fff;
+  color: var(--s-on-dark);
   overflow: hidden;
 }
 
@@ -376,14 +382,14 @@ body {
 }
 
 .site .s-page-hero h1 {
-  color: #fff;
+  color: var(--s-on-dark);
 }
 
 .site .s-page-hero p {
   margin-top: 12px;
   max-width: 680px;
   font-size: 1.1rem;
-  color: rgba(255, 255, 255, 0.9);
+  color: rgba(243, 230, 200, 0.9);
 }
 
 /* === SECTIONS === */
@@ -435,9 +441,9 @@ body {
 .site .s-card {
   display: flex;
   flex-direction: column;
-  background: #fff;
+  background: var(--s-surface);
   border: 1px solid var(--s-line);
-  border-radius: var(--s-radius);
+  border-radius: 0;
   overflow: hidden;
   color: var(--s-ink);
   box-shadow: var(--s-shadow);
@@ -466,7 +472,7 @@ body {
 
 .s-card-media--logo {
   aspect-ratio: 16 / 9;
-  background: #fff;
+  background: var(--s-surface);
   border-bottom: 1px solid var(--s-line);
 }
 
@@ -507,7 +513,7 @@ body {
   top: 12px;
   left: 12px;
   padding: 3px 10px;
-  border-radius: 999px;
+  border-radius: 0;
   background: var(--s-gold);
   color: var(--s-ink);
   font-size: 0.78rem;
@@ -530,9 +536,9 @@ body {
 .site .s-audience-tile {
   position: relative;
   aspect-ratio: 1 / 1;
-  border-radius: var(--s-radius);
+  border-radius: 0;
   overflow: hidden;
-  color: #fff;
+  color: var(--s-on-dark);
 }
 
 .s-audience-tile img {
@@ -550,7 +556,7 @@ body {
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, transparent 35%, rgba(30, 14, 56, 0.85) 100%);
+  background: linear-gradient(180deg, transparent 35%, rgba(31, 46, 30, 0.85) 100%);
 }
 
 .s-audience-tile span {
@@ -573,7 +579,7 @@ body {
 
 .site .s-photo-strip-item {
   aspect-ratio: 1 / 1;
-  border-radius: var(--s-radius-sm);
+  border-radius: 0;
   overflow: hidden;
 }
 
@@ -595,12 +601,12 @@ body {
   justify-content: space-between;
   gap: 24px;
   padding: 40px;
-  border-radius: calc(var(--s-radius) + 8px);
+  border-radius: 0;
   background: linear-gradient(120deg, var(--s-brand-dark), var(--s-brand));
 }
 
 .site .s-cta-band h2 {
-  color: #fff;
+  color: var(--s-on-dark);
   max-width: 560px;
 }
 
@@ -639,7 +645,7 @@ body {
 
 .site .s-toc a {
   padding: 6px 8px;
-  border-radius: 8px;
+  border-radius: 0;
   color: var(--s-muted);
   font-size: 0.95rem;
 }
@@ -685,7 +691,7 @@ body {
 .s-partner-logo {
   width: 120px;
   height: auto;
-  border-radius: var(--s-radius-sm);
+  border-radius: 0;
 }
 
 /* === DETAIL PAGE === */
@@ -708,7 +714,7 @@ body {
 .s-detail-media {
   position: sticky;
   top: calc(var(--s-header-h) + 24px);
-  border-radius: var(--s-radius);
+  border-radius: 0;
   overflow: hidden;
   box-shadow: var(--s-shadow);
 }
@@ -720,7 +726,7 @@ body {
 }
 
 .s-detail-media--logo {
-  background: #fff;
+  background: var(--s-surface);
   border: 1px solid var(--s-line);
   padding: 40px;
 }
@@ -761,9 +767,9 @@ body {
 
 .site .s-chip {
   padding: 8px 18px;
-  border-radius: 999px;
+  border-radius: 0;
   border: 1px solid var(--s-line);
-  background: #fff;
+  background: var(--s-surface);
   color: var(--s-ink);
   font-weight: 500;
 }
@@ -771,7 +777,7 @@ body {
 .site .s-chip.is-active {
   background: var(--s-brand);
   border-color: var(--s-brand);
-  color: #fff;
+  color: var(--s-on-dark);
 }
 
 /* === GALLERY === */
@@ -787,7 +793,7 @@ body {
   margin-bottom: 16px;
   padding: 0;
   border: 0;
-  border-radius: var(--s-radius-sm);
+  border-radius: 0;
   overflow: hidden;
   break-inside: avoid;
   background: var(--s-tint);
@@ -809,8 +815,8 @@ body {
   right: 0;
   bottom: 0;
   padding: 24px 12px 10px;
-  background: linear-gradient(180deg, transparent, rgba(20, 10, 38, 0.8));
-  color: #fff;
+  background: linear-gradient(180deg, transparent, rgba(28, 22, 14, 0.8));
+  color: var(--s-on-dark);
   font-size: 0.85rem;
   text-align: left;
   opacity: 0;
@@ -829,7 +835,7 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
-  background: rgba(12, 8, 20, 0.92);
+  background: rgba(24, 19, 12, 0.92);
 }
 
 .s-lightbox figure {
@@ -843,11 +849,11 @@ body {
   max-height: 80vh;
   width: auto;
   margin-inline: auto;
-  border-radius: 8px;
+  border-radius: 0;
 }
 
 .s-lightbox figcaption {
-  color: #fff;
+  color: var(--s-on-dark);
   text-align: center;
   font-size: 0.95rem;
 }
@@ -856,9 +862,9 @@ body {
 .site .s-lightbox-nav {
   position: absolute;
   border: 0;
-  background: rgba(255, 255, 255, 0.12);
-  color: #fff;
-  border-radius: 999px;
+  background: rgba(243, 230, 200, 0.12);
+  color: var(--s-on-dark);
+  border-radius: 0;
   width: 48px;
   height: 48px;
   font-size: 1.8rem;
@@ -881,9 +887,9 @@ body {
   flex-direction: column;
   gap: 10px;
   padding: 16px;
-  background: #fff;
+  background: var(--s-surface);
   border: 1px solid var(--s-line);
-  border-radius: var(--s-radius);
+  border-radius: 0;
   color: var(--s-ink);
   box-shadow: var(--s-shadow);
   transition: transform 0.2s;
@@ -918,7 +924,7 @@ body {
   gap: 14px;
   padding: 20px;
   background: var(--s-tint);
-  border-radius: var(--s-radius);
+  border-radius: 0;
   font-weight: 500;
 }
 
@@ -928,9 +934,9 @@ body {
   place-items: center;
   width: 40px;
   height: 40px;
-  border-radius: 50%;
+  border-radius: 0;
   background: var(--s-brand);
-  color: #fff;
+  color: var(--s-on-dark);
   font-weight: 700;
 }
 
@@ -939,9 +945,9 @@ body {
   align-content: start;
   gap: 14px;
   padding: 28px;
-  background: #fff;
+  background: var(--s-surface);
   border: 1px solid var(--s-line);
-  border-radius: var(--s-radius);
+  border-radius: 0;
 }
 
 .s-panel--flush {
@@ -958,7 +964,7 @@ body {
   text-align: center;
   padding: 40px 28px;
   border: 1px solid var(--s-line);
-  border-radius: var(--s-radius);
+  border-radius: 0;
   background: var(--s-tint);
 }
 
@@ -996,8 +1002,8 @@ body {
   align-items: center;
   gap: 8px;
   padding: 8px;
-  border-radius: 999px;
-  background: #fff;
+  border-radius: 0;
+  background: var(--s-surface);
   border: 1px solid var(--s-line);
 }
 
@@ -1018,8 +1024,8 @@ body {
 .s-footer {
   margin-top: auto;
   padding-top: 56px;
-  background: #1c1328;
-  color: rgba(255, 255, 255, 0.8);
+  background: var(--s-bark);
+  color: rgba(243, 230, 200, 0.8);
 }
 
 .s-footer-grid {
@@ -1031,12 +1037,12 @@ body {
 
 .site .s-footer h4 {
   margin-bottom: 14px;
-  color: #fff;
+  color: var(--s-on-dark);
   font-size: 1rem;
 }
 
 .site .s-logo--footer {
-  color: #fff;
+  color: var(--s-on-dark);
 }
 
 .site .s-footer-tagline {
@@ -1052,16 +1058,16 @@ body {
 }
 
 .site .s-footer a {
-  color: rgba(255, 255, 255, 0.85);
+  color: rgba(243, 230, 200, 0.85);
 }
 
 .site .s-footer a:hover {
-  color: #fff;
+  color: var(--s-on-dark);
 }
 
 .site .s-footer .s-social a {
-  background: rgba(255, 255, 255, 0.08);
-  border-color: rgba(255, 255, 255, 0.15);
+  background: rgba(243, 230, 200, 0.08);
+  border-color: rgba(243, 230, 200, 0.15);
 }
 
 .s-footer-bottom {
@@ -1070,7 +1076,7 @@ body {
   justify-content: space-between;
   gap: 12px;
   padding-block: 20px;
-  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  border-top: 1px solid rgba(243, 230, 200, 0.12);
   font-size: 0.85rem;
 }
 
@@ -1083,9 +1089,9 @@ body {
   width: 46px;
   height: 46px;
   border: 0;
-  border-radius: 50%;
+  border-radius: 0;
   background: var(--s-brand);
-  color: #fff;
+  color: var(--s-on-dark);
   font-size: 1.2rem;
   box-shadow: var(--s-shadow);
   opacity: 0;
@@ -1116,8 +1122,8 @@ body {
   gap: 12px;
   max-width: 520px;
   padding: 40px 28px;
-  background: #fff;
-  border-radius: var(--s-radius);
+  background: var(--s-surface);
+  border-radius: 0;
   box-shadow: var(--s-shadow);
 }
 
@@ -1175,7 +1181,7 @@ body {
     gap: 4px;
     margin: 0;
     padding: 20px 20px calc(24px + env(safe-area-inset-bottom));
-    background: #fff;
+    background: var(--s-surface);
     overflow-y: auto;
     overscroll-behavior: contain;
     opacity: 0;
@@ -1323,7 +1329,7 @@ body {
   .site .s-toc a {
     flex-shrink: 0;
     background: var(--s-tint);
-    border-radius: 999px;
+    border-radius: 0;
     padding: 8px 14px;
     white-space: nowrap;
   }
@@ -1409,14 +1415,14 @@ body {
   }
 }
 
-/* Gold main button on the purple call-to-action band, so it stands out. */
+/* Ochre main button on the green call-to-action band, so it stands out. */
 .site .s-cta-band .s-btn--primary {
   background: var(--s-gold);
   color: var(--s-ink);
 }
 
 .site .s-cta-band .s-btn--primary:hover {
-  background: #ffc94d;
+  background: var(--s-gold-hover);
 }
 
 /* === small phones: keep logo + tools inside the header === */

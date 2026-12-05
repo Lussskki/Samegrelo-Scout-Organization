@@ -1,5 +1,22 @@
 import { optimizedImages } from './imageManifest'
 
+// Luka asked for no spaced dashes and no colons in visible text.
+// Only text between HTML tags is touched; words with a hyphen inside (COVID-19, 6-დან) stay as they are.
+export function tidyText(value) {
+  if (typeof value !== 'string' || !value) {
+    return value
+  }
+
+  return value
+    .split(/(<[^>]*>)/)
+    .map((part) => (part.startsWith('<')
+      ? part
+      : part
+        .replace(/\s+[-–—]\s+/g, ', ')
+        .replace(/([^\d\s/]):(\s|&nbsp;)/g, '$1$2')))
+    .join('')
+}
+
 export function renderHtml(html) {
   return { __html: typeof html === 'string' ? html : '' }
 }
@@ -39,6 +56,6 @@ export function visibleGallery(gallery) {
     .map((photo) => ({
       id: photo.id,
       src: photo.src,
-      alt: photo.alt || photo.type || 'Scout photo',
+      alt: tidyText(photo.alt || photo.type || 'Scout photo'),
     }))
 }

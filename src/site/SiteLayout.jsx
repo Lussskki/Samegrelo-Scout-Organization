@@ -8,6 +8,7 @@ import BackToTop from './components/BackToTop'
 import { SiteContext } from './SiteContext'
 import { ui } from './ui'
 import { tidyText } from './helpers'
+import './styles/fonts.css'
 import './styles/site.css'
 
 const LANG_STORAGE_KEY = 'scouts-lang'

@@ -1,0 +1,565 @@
+/* ============================================
+   TABLET
+   ============================================ */
+@media (max-width: 1200px) {
+  .nav a,
+  .nav-link {
+    font-size: 0.75rem;
+    padding: 5px 6px;
+  }
+
+  .control-btn {
+    padding: 5px 8px;
+    font-size: 0.7rem;
+  }
+
+  .logo-img {
+    height: 35px;
+  }
+
+  .logo-sec-img {
+    height: 40px;
+  }
+}
+
+@media (max-width: 1024px) {
+  .nav a,
+  .nav-link {
+    font-size: 0.7rem;
+    padding: 4px 5px;
+  }
+
+  .menu-controls {
+    gap: 4px;
+    margin-left: 8px;
+  }
+
+  .control-btn {
+    padding: 4px 6px;
+    font-size: 0.65rem;
+  }
+
+  .youth-card,
+  .edu-card,
+  .service-card,
+  .about-block {
+    flex: 0 0 calc(50% - 12px);
+    min-width: 280px;
+    height: 410px;
+  }
+
+  .masonry-grid {
+    column-count: 2;
+  }
+
+  .footer {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* ============================================
+   MOBILE
+   ============================================ */
+@media (max-width: 768px) {
+  :root {
+    --header-height: 70px;
+  }
+
+  .header {
+    padding: 0 15px;
+    justify-content: center;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+
+  .logo-group {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+
+  .logo-img {
+    height: 38px;
+  }
+
+  .logo-sec-img {
+    height: 42px;
+  }
+
+  .hamburger {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: absolute;
+    right: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 44px;
+    height: 44px;
+    font-size: 26px;
+    z-index: 1100;
+  }
+
+  .nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    background: var(--purple-deep);
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 0;
+    padding: 100px 20px 40px;
+    transform: translateY(-100%);
+    transition: transform 0.4s ease;
+    z-index: 999;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .nav.open {
+    transform: translateY(0);
+  }
+
+  .nav a {
+    width: 100%;
+    text-align: center;
+    font-size: 1.2rem;
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--glass-border);
+    white-space: normal;
+    word-wrap: break-word;
+  }
+
+  .nav a:last-child {
+    border-bottom: none;
+  }
+
+  .nav-dropdown {
+    width: 100%;
+  }
+
+  .nav-link {
+    width: 100%;
+    justify-content: center;
+    font-size: 1.2rem;
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--glass-border);
+  }
+
+  .dropdown-panel {
+    position: static;
+    transform: none;
+    width: 100%;
+    background: rgba(255, 255, 255, 0.05);
+    border: none;
+    box-shadow: none;
+    border-radius: 0;
+    margin: 0;
+    padding: 0;
+    animation: none;
+  }
+
+  .dropdown-panel::before {
+    display: none;
+  }
+
+  .dropdown-panel a {
+    font-size: 1rem;
+    padding: 14px 20px;
+    border-radius: 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  }
+
+  .menu-controls {
+    margin: 30px 0;
+    justify-content: center;
+    gap: 15px;
+    width: 100%;
+    padding: 0 20px;
+  }
+
+  .control-btn {
+    flex: 1;
+    max-width: 120px;
+    padding: 12px 20px;
+    font-size: 0.9rem;
+  }
+
+  .hero {
+    min-height: 100vh;
+    min-height: 100dvh;
+    padding: 20px 15px;
+  }
+
+  .hero-content {
+    padding: 30px 20px;
+    border-radius: 20px;
+    width: 100%;
+    max-width: 100%;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+  }
+
+  .hero-content h1 {
+    font-size: 1.5rem;
+    line-height: 1.4;
+  }
+
+  .hero-content p {
+    font-size: 0.95rem;
+  }
+
+  .hero-btn {
+    padding: 14px 30px;
+    font-size: 1rem;
+    width: 100%;
+    max-width: 280px;
+    justify-content: center;
+  }
+
+  section {
+    padding: 60px 15px;
+  }
+
+  .section-title {
+    font-size: 1.6rem;
+    padding: 0 10px;
+  }
+
+  .section-subtitle {
+    font-size: 0.95rem;
+    padding: 0 10px;
+    margin-bottom: 30px;
+  }
+
+  .carousel-container {
+    padding-bottom: 80px;
+  }
+
+  .youth-projects-grid,
+  .edu-projects-grid,
+  .services-grid,
+  .about-content {
+    padding: 10px 5px 20px;
+    gap: 15px;
+  }
+
+  .youth-card,
+  .edu-card,
+  .service-card,
+  .about-block {
+    flex: 0 0 calc(100% - 20px);
+    min-width: unset;
+    width: calc(100% - 20px);
+    height: 390px;
+    margin: 0 10px;
+    padding: 22px 18px;
+    border-radius: 20px;
+  }
+
+  .icon-wrapper {
+    width: 80px;
+    height: 80px;
+    margin-bottom: 20px;
+  }
+
+  .icon-wrapper.logo-crop {
+    width: 92px;
+    height: 92px;
+  }
+
+  .youth-card h3,
+  .edu-card h3,
+  .service-card h3,
+  .about-block h3 {
+    font-size: 1rem;
+    min-height: auto;
+    margin-bottom: 12px;
+  }
+
+  .youth-card p,
+  .edu-card p,
+  .service-card p,
+  .about-block p,
+  .card-text-content {
+    font-size: 0.86rem;
+  }
+
+  .carousel-btn {
+    width: 45px;
+    height: 45px;
+    font-size: 18px;
+    bottom: 10px;
+  }
+
+  .carousel-btn.left {
+    left: calc(50% - 55px);
+  }
+
+  .carousel-btn.right {
+    right: calc(50% - 55px);
+  }
+
+  .section-photo {
+    padding: 20px 15px;
+  }
+
+  .section-photo img {
+    height: 35vh;
+    min-height: 200px;
+    border-radius: 16px;
+  }
+
+  .masonry-grid {
+    column-count: 1;
+    column-gap: 15px;
+  }
+
+  .masonry-item {
+    margin-bottom: 15px;
+    border-radius: 12px;
+  }
+
+  .lightbox-content {
+    max-width: 95%;
+    max-height: 95%;
+    padding: 10px;
+  }
+
+  .lightbox-content img {
+    max-height: 70vh;
+    border-radius: 8px;
+  }
+
+  .close-btn {
+    top: 10px;
+    right: 15px;
+    font-size: 35px;
+  }
+
+  .nav-btn {
+    padding: 0;
+    font-size: 18px;
+    width: 48px;
+    height: 48px;
+    background: rgba(45, 31, 78, 0.78);
+    border-color: rgba(255, 255, 255, 0.25);
+  }
+
+  .nav-btn.prev {
+    left: max(10px, env(safe-area-inset-left));
+  }
+
+  .nav-btn.next {
+    right: max(10px, env(safe-area-inset-right));
+  }
+
+  .caption {
+    font-size: 0.95rem;
+    margin-top: 15px;
+    padding: 0 10px;
+  }
+
+  .books-container {
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    gap: 20px;
+    max-width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding: 20px 15px 26px;
+    scroll-snap-type: x proximity;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+    mask-image: linear-gradient(90deg, #000 0%, #000 calc(100% - 44px), transparent 100%);
+  }
+
+  .books-container::-webkit-scrollbar {
+    display: none;
+  }
+
+  .book-scroll-controls {
+    display: flex;
+  }
+
+  .book-card {
+    flex: 0 0 150px;
+    width: 150px;
+    scroll-snap-align: start;
+  }
+
+  .cover-wrapper {
+    height: 210px;
+    border-radius: 12px;
+  }
+
+  .book-title {
+    font-size: 0.85rem;
+    margin-top: 12px;
+  }
+
+  .register-section {
+    padding: 60px 15px;
+  }
+
+  .register-btn {
+    padding: 16px 35px;
+    font-size: 1rem;
+    width: 100%;
+    max-width: 300px;
+    justify-content: center;
+  }
+
+  .donation-simple {
+    padding: 60px 15px;
+  }
+
+  .iban-text {
+    font-size: 0.85rem;
+    padding: 15px 20px;
+    max-width: 100%;
+  }
+
+  .developer-section {
+    padding: 60px 15px;
+  }
+
+  .developer-card {
+    padding: 25px 20px;
+    border-radius: 20px;
+  }
+
+  .developer-header {
+    flex-direction: column;
+    gap: 25px;
+    text-align: center;
+  }
+
+  .developer-photo {
+    width: 120px;
+    height: 120px;
+  }
+
+  .developer-text {
+    text-align: center;
+  }
+
+  .developer-text h3 {
+    font-size: 1.3rem;
+  }
+
+  .developer-text p {
+    font-size: 0.9rem;
+  }
+
+  .developer-contact {
+    flex-direction: column;
+    gap: 20px;
+    padding-top: 25px;
+  }
+
+  .phone-number {
+    font-size: 1rem;
+  }
+
+  .social-links {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .footer {
+    grid-template-columns: 1fr;
+    gap: 40px;
+    padding: 50px 20px;
+    text-align: center;
+  }
+
+  .footer-col {
+    align-items: center;
+  }
+
+  .footer-col h4 {
+    margin-bottom: 20px;
+  }
+
+  .social-icons {
+    justify-content: center;
+  }
+
+  .contact-details {
+    align-items: center;
+  }
+
+  .contact-details a {
+    justify-content: center;
+  }
+
+  .map-iframe,
+  .map-container iframe {
+    height: 200px;
+  }
+
+  .dejavu {
+    max-width: 200px;
+  }
+
+  .back-to-top {
+    bottom: 20px;
+    right: 20px;
+    width: 44px;
+    height: 44px;
+    font-size: 20px;
+  }
+}
+
+/* ============================================
+   SMALL MOBILE
+   ============================================ */
+@media (max-width: 400px) {
+  .hero-content h1 {
+    font-size: 1.3rem;
+  }
+
+  .hero-btn {
+    padding: 12px 25px;
+    font-size: 0.95rem;
+  }
+
+  .section-title {
+    font-size: 1.4rem;
+  }
+
+  .youth-card,
+  .edu-card,
+  .service-card,
+  .about-block {
+    height: 370px;
+    padding: 20px 15px;
+  }
+
+  .book-card {
+    flex-basis: 130px;
+    width: 130px;
+  }
+
+  .cover-wrapper {
+    height: 180px;
+  }
+
+  .nav a,
+  .nav-link {
+    font-size: 1.1rem;
+    padding: 14px 15px;
+  }
+
+  .dropdown-panel a {
+    font-size: 0.95rem;
+    padding: 12px 15px;
+  }
+}

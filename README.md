@@ -83,19 +83,25 @@ The platform is structured to allow visitors to easily navigate the organization
 
 
 # Project Structure
-```Samegrelo-Scout-Organization
-│
-├── src
-│ ├── components
-│ ├── pages
-│ ├── assets
-│ ├── styles
-│ └── config
-│
-├── public
-│
-├── package.json
-└── vite.config.ts
 ```
-
-Love this project, my first published website. xDD <3
+Samegrelo-Scout-Organization
+├── index.html                 entry HTML (loads src/main.jsx)
+├── src
+│   ├── main.jsx               app entry + routes (/ and /admin)
+│   ├── styles/global.css      global base styles
+│   ├── components/            shared components (BackToTop)
+│   ├── content/               site content: defaults, schema, API client
+│   ├── pages
+│   │   ├── Home
+│   │   │   ├── HomePage.jsx   page state + section layout
+│   │   │   ├── homeUtils.js   small helpers
+│   │   │   ├── sections/      Header, Hero, Services, Books, Gallery, Footer...
+│   │   │   └── styles/        CSS per section (index.css keeps the order)
+│   │   └── Admin              admin panel + rich text editor
+│   └── _unused/               old code not used by the site (kept for reference)
+├── public/assets/             images, icons, books (served as /assets/...)
+├── server/                    Express dev server + MongoDB content repository
+├── api/                       Vercel serverless function (/api/site-content)
+├── package.json
+└── vite.config.js
+```

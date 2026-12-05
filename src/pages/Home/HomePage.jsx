@@ -18,7 +18,7 @@ import Lightbox from './sections/Lightbox'
 import Donation from './sections/Donation'
 import Developer from './sections/Developer'
 import Footer from './sections/Footer'
-import './HomePage.css'
+import './styles/index.css'
 
 export default function HomePage() {
   const [menuOpen, setMenuOpen] = useState(false)

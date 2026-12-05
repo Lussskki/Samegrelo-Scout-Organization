@@ -1,0 +1,32 @@
+/* === REGISTER === */
+.register-section {
+  width: 100%;
+  text-align: center;
+  padding: 80px 5%;
+}
+
+.register-content {
+  margin-top: 30px;
+}
+
+.register-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 18px 50px;
+  background: linear-gradient(135deg, var(--purple-light) 0%, var(--purple-accent) 100%);
+  color: var(--white);
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 1.1rem;
+  border-radius: 50px;
+  border: 1px solid var(--purple-glow);
+  transition: all var(--transition-bounce);
+  box-shadow: 0 8px 30px rgba(139, 108, 196, 0.3);
+}
+
+.register-btn:hover {
+  transform: translateY(-4px) scale(1.02);
+  box-shadow: 0 15px 45px rgba(139, 108, 196, 0.5);
+  background: linear-gradient(135deg, var(--purple-accent) 0%, var(--purple-glow) 100%);
+}

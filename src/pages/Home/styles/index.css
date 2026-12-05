@@ -1,0 +1,17 @@
+/* Homepage styles, split by section. Order matters: keep it as is. */
+@import './base.css';
+@import './header.css';
+@import './hero.css';
+@import './maintenance.css';
+@import './cards.css';
+@import './back-to-top.css';
+@import './photo-divider.css';
+@import './register.css';
+@import './books.css';
+@import './gallery.css';
+@import './lightbox.css';
+@import './donation.css';
+@import './developer.css';
+@import './footer.css';
+@import './responsive.css';
+@import './utilities.css';

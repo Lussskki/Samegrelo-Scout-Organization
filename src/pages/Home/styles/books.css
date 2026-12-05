@@ -1,0 +1,119 @@
+/* === BOOKS === */
+.books-section {
+  position: relative;
+  width: 100%;
+  padding: 80px 5%;
+  text-align: center;
+  min-height: auto;
+}
+
+.books-section .books-container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.books-section .section-title {
+  margin-bottom: 15px;
+}
+
+.books-section .section-subtitle {
+  margin-bottom: 50px;
+}
+
+.books-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 40px;
+  justify-content: center;
+  width: 100%;
+  margin: 0 auto;
+  padding: 20px 0;
+  scrollbar-width: none;
+}
+
+.books-container::-webkit-scrollbar {
+  display: none;
+}
+
+.book-scroll-controls {
+  display: none;
+  justify-content: center;
+  align-items: center;
+  gap: 14px;
+  margin-top: 4px;
+}
+
+.book-scroll-btn {
+  width: 42px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  border: 1px solid rgba(196, 181, 253, 0.34);
+  background: rgba(58, 37, 101, 0.72);
+  color: var(--white);
+  font-size: 1rem;
+  font-weight: 900;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: 0 8px 18px rgba(13, 10, 26, 0.2);
+  transition: transform var(--transition-fast), background var(--transition-fast), border-color var(--transition-fast);
+}
+
+.book-scroll-btn:hover {
+  background: rgba(95, 66, 144, 0.86);
+  border-color: rgba(247, 223, 158, 0.5);
+  transform: translateY(-2px);
+}
+
+.book-card {
+  width: 220px;
+  cursor: pointer;
+  transition: all var(--transition-bounce);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-decoration: none;
+  color: inherit;
+  padding: 15px;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: 20px;
+}
+
+.book-card:hover {
+  transform: translateY(-12px) scale(1.03);
+  background: var(--glass-hover);
+  border-color: var(--purple-accent);
+  box-shadow: var(--shadow-lg), var(--shadow-glow);
+}
+
+.cover-wrapper {
+  width: 100%;
+  height: 300px;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+  background: var(--purple-main);
+}
+
+.book-cover {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--transition-smooth);
+}
+
+.book-card:hover .book-cover {
+  transform: scale(1.08);
+}
+
+.book-title {
+  margin-top: 18px;
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--white-soft);
+  text-align: center;
+  line-height: 1.5;
+  padding: 0 5px;
+}

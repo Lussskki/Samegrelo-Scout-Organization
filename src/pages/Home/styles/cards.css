@@ -1,0 +1,246 @@
+/* === SECTION COMMON === */
+section {
+  width: 100%;
+  padding: 80px 5%;
+  background: transparent;
+  margin: 0;
+}
+
+.section-title {
+  font-size: clamp(1.8rem, 4vw, 2.8rem);
+  font-weight: 700;
+  text-align: center;
+  margin-bottom: 20px;
+  color: var(--white);
+  text-shadow: 0 2px 20px rgba(167, 139, 250, 0.3);
+}
+
+.section-subtitle {
+  max-width: 700px;
+  margin: 0 auto 50px;
+  text-align: center;
+  font-size: 1.05rem;
+  color: var(--white-muted);
+  line-height: 1.7;
+}
+
+/* === CAROUSEL === */
+.carousel-container {
+  position: relative;
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding-bottom: 70px;
+}
+
+.carousel-btn {
+  position: absolute;
+  bottom: 0;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  color: var(--white);
+  font-size: 20px;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+}
+
+.carousel-btn:hover {
+  background: var(--purple-mid);
+  border-color: var(--purple-accent);
+  transform: scale(1.1);
+}
+
+.carousel-btn.left {
+  left: calc(50% - 65px);
+}
+
+.carousel-btn.right {
+  right: calc(50% - 65px);
+}
+
+/* === CARDS GRID === */
+.youth-projects-grid,
+.edu-projects-grid,
+.services-grid,
+.about-content {
+  display: flex;
+  gap: 24px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  padding: 20px 10px 30px;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  width: 100%;
+  scroll-padding: 10px;
+}
+
+.youth-projects-grid::-webkit-scrollbar,
+.edu-projects-grid::-webkit-scrollbar,
+.services-grid::-webkit-scrollbar,
+.about-content::-webkit-scrollbar {
+  display: none;
+}
+
+/* === CARD STYLES === */
+.youth-card,
+.edu-card,
+.service-card,
+.about-block {
+  position: relative;
+  flex: 0 0 340px;
+  max-width: 340px;
+  height: 430px;
+  scroll-snap-align: start;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: 24px;
+  padding: 24px;
+  transition: all var(--transition-smooth);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.youth-card::after,
+.edu-card::after,
+.service-card::after,
+.about-block::after {
+  content: '↓';
+  position: absolute;
+  right: 22px;
+  bottom: 18px;
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  border-radius: 999px;
+  background: rgba(247, 223, 158, 0.16);
+  border: 1px solid rgba(247, 223, 158, 0.34);
+  color: var(--gold-soft);
+  font-size: 1rem;
+  font-weight: 800;
+  pointer-events: none;
+  box-shadow: 0 8px 20px rgba(13, 10, 26, 0.22);
+  animation: scrollHint 2.8s ease-in-out infinite;
+}
+
+@keyframes scrollHint {
+  0%,
+  100% {
+    opacity: 0.68;
+    transform: translateY(-1px);
+  }
+
+  50% {
+    opacity: 0.9;
+    transform: translateY(4px);
+  }
+}
+
+.youth-card:hover,
+.edu-card:hover,
+.service-card:hover,
+.about-block:hover {
+  transform: translateY(-8px);
+  background: var(--glass-hover);
+  border-color: var(--purple-accent);
+  box-shadow: var(--shadow-lg), var(--shadow-glow);
+}
+
+.icon-wrapper {
+  width: 100px;
+  height: 100px;
+  margin: 0 auto 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, var(--purple-mid) 0%, var(--purple-main) 100%);
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.icon-wrapper.logo-crop {
+  background: transparent;
+  width: 104px;
+  height: 104px;
+}
+
+.mova-icon,
+.service-icon {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.youth-card h3,
+.edu-card h3,
+.service-card h3,
+.about-block h3 {
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--gold-accent);
+  margin-bottom: 12px;
+  text-align: center;
+  min-height: 2.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.youth-card p,
+.edu-card p,
+.service-card p,
+.about-block p {
+  color: var(--white-muted);
+  font-size: 0.92rem;
+  line-height: 1.7;
+  text-align: left;
+}
+
+/* === CARD TEXT CONTENT (dangerouslySetInnerHTML-ის ნაცვლად) === */
+.card-text-content {
+  flex: 1;
+  overflow-y: auto;
+  padding-right: 4px;
+  padding-bottom: 42px;
+  color: var(--white-muted);
+  font-size: 0.88rem;
+  line-height: 1.6;
+  text-align: left;
+  white-space: normal;
+  scrollbar-width: none;
+  mask-image: linear-gradient(180deg, #000 0%, #000 calc(100% - 36px), transparent 100%);
+}
+
+.card-text-content p {
+  color: var(--white-muted);
+  font-size: 0.88rem;
+  line-height: 1.6;
+  text-align: left;
+}
+
+.card-text-content::-webkit-scrollbar {
+  display: none;
+}
+
+/* === CARD CONTACT LINK (ინლაინ style-ის ნაცვლად) === */
+.card-contact-link {
+  color: var(--gold-accent) !important;
+  font-weight: 700;
+  text-decoration: underline;
+  cursor: pointer;
+  transition: color var(--transition-fast);
+}
+
+.card-contact-link:hover {
+  color: var(--gold-soft) !important;
+}

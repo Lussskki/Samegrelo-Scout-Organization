@@ -1,0 +1,116 @@
+/* === FOOTER === */
+.footer {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  background: linear-gradient(180deg, var(--purple-dark) 0%, var(--purple-deep) 100%);
+  padding: 60px 5%;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 40px;
+  border-top: 1px solid var(--glass-border);
+  max-width: 1600px;
+  margin: 0 auto;
+  box-sizing: border-box;
+}
+
+.footer::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(50% - 50vw);
+  right: calc(50% - 50vw);
+  background: linear-gradient(180deg, var(--purple-dark) 0%, var(--purple-deep) 100%);
+  z-index: -1;
+}
+
+.section-photo {
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.footer-col {
+  display: flex;
+  flex-direction: column;
+}
+
+.footer-col h4 {
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: var(--purple-glow);
+  margin-bottom: 24px;
+}
+
+.social-icons {
+  display: flex;
+  gap: 15px;
+  margin-bottom: 24px;
+}
+
+.logo-third-img-camp {
+  width: 50px;
+  height: 50px;
+  border-radius: 12px;
+  transition: transform var(--transition-bounce);
+  cursor: pointer;
+}
+
+.logo-third-img-camp:hover {
+  transform: scale(1.1) rotate(-3deg);
+}
+
+.contact-details {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.contact-details a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--white-muted);
+  text-decoration: none;
+  font-size: 0.95rem;
+  transition: color var(--transition-fast);
+}
+
+.contact-details a:hover {
+  color: var(--white);
+}
+
+.contact-icon-small {
+  width: 20px;
+  height: 20px;
+  opacity: 0.8;
+}
+
+.map-container {
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid var(--glass-border);
+}
+
+/* === MAP IFRAME (ინლაინ style-ის ნაცვლად CSS-ში) === */
+.map-iframe,
+.map-container iframe {
+  display: block;
+  width: 100%;
+  height: 250px;
+  border: 0;
+  border-radius: 12px;
+}
+
+.partner-logos {
+  display: flex;
+  align-items: center;
+}
+
+.dejavu {
+  max-width: 150px;
+  height: auto;
+  border-radius: 12px;
+  opacity: 0.9;
+}

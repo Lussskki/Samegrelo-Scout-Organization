@@ -1,0 +1,61 @@
+/* === GALLERY === */
+.gallery-section {
+  width: 100%;
+  padding: 80px 5%;
+}
+
+.masonry-wrapper {
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.masonry-grid {
+  column-count: 3;
+  column-gap: 20px;
+}
+
+.masonry-item {
+  display: inline-block;
+  width: 100%;
+  margin-bottom: 20px;
+  border-radius: 16px;
+  overflow: hidden;
+  position: relative;
+  box-shadow: var(--shadow-md);
+  transition: transform var(--transition-smooth);
+  background: var(--glass-bg);
+  cursor: pointer;
+}
+
+.masonry-item img {
+  width: 100%;
+  height: auto;
+  display: block;
+  transition: transform var(--transition-smooth);
+}
+
+.masonry-item:hover {
+  transform: translateY(-6px);
+}
+
+.masonry-item:hover img {
+  transform: scale(1.05);
+}
+
+.masonry-overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: linear-gradient(transparent, rgba(13, 10, 26, 0.9));
+  color: var(--white);
+  padding: 30px 20px 20px;
+  opacity: 0;
+  transition: opacity var(--transition-fast);
+  font-size: 0.9rem;
+}
+
+.masonry-item:hover .masonry-overlay {
+  opacity: 1;
+}

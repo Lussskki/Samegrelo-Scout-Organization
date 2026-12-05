@@ -1,0 +1,226 @@
+/* ============================================
+   SAMEGRELO SCOUTS - MODERN PURPLE THEME
+   Full Width + Mobile Optimized
+   ============================================ */
+
+/* === CSS VARIABLES === */
+:root {
+  --purple-deep: #21143d;
+  --purple-dark: #2c1b52;
+  --purple-main: #3a2565;
+  --purple-mid: #5f4290;
+  --purple-light: #8a6cc2;
+  --purple-accent: #c4b5fd;
+  --purple-glow: #ddd6fe;
+  --violet-soft: #c4b5fd;
+  --lavender: #ddd6fe;
+  --gold-accent: #f4d06f;
+  --gold-soft: #f7df9e;
+  --white: #ffffff;
+  --white-soft: rgba(255, 255, 255, 0.95);
+  --white-muted: rgba(255, 255, 255, 0.7);
+  --white-faded: rgba(255, 255, 255, 0.4);
+  --glass-bg: rgba(58, 37, 101, 0.68);
+  --glass-border: rgba(196, 181, 253, 0.36);
+  --glass-hover: rgba(95, 66, 144, 0.82);
+  --header-height: 80px;
+  --font-display: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'DejaVu Sans', sans-serif;
+  --font-body: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'DejaVu Sans', sans-serif;
+  --transition-fast: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-smooth: 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-bounce: 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+  --shadow-sm: 0 2px 8px rgba(13, 10, 26, 0.3);
+  --shadow-md: 0 8px 30px rgba(13, 10, 26, 0.4);
+  --shadow-lg: 0 20px 50px rgba(13, 10, 26, 0.5);
+  --shadow-glow: 0 0 40px rgba(196, 181, 253, 0.28);
+}
+
+/* === REDUCED MOTION === */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* === RESET & BASE === */
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  width: 100%;
+  overflow-x: hidden;
+}
+
+body {
+  font-family: var(--font-body);
+  background: linear-gradient(180deg, var(--purple-deep) 0%, var(--purple-dark) 100%);
+  color: var(--white-soft);
+  line-height: 1.6;
+  min-height: 100vh;
+  width: 100%;
+  overflow-x: hidden;
+  margin: 0;
+  padding: 0;
+  transition: background 0.4s ease, color 0.4s ease;
+}
+
+/* === DAY MODE === */
+body.day {
+  background: linear-gradient(180deg, var(--purple-deep) 0%, var(--purple-dark) 100%);
+}
+
+/* === NIGHT MODE === */
+body.night {
+  --purple-deep: #000000;
+  --purple-dark: #0a0a0a;
+  --purple-main: #141414;
+  --purple-mid: #1f1f1f;
+  --purple-light: #2a2a2a;
+  --purple-accent: #404040;
+  --purple-glow: #606060;
+  --glass-bg: rgba(20, 20, 20, 0.8);
+  --glass-border: rgba(80, 80, 80, 0.4);
+  --glass-hover: rgba(40, 40, 40, 0.9);
+  --gold-accent: #f1d27a;
+  --gold-soft: #f7e3aa;
+  --shadow-glow: 0 0 40px rgba(100, 100, 100, 0.2);
+  background: linear-gradient(180deg, #000000 0%, #0a0a0a 100%);
+}
+
+body.night .header {
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.98) 0%, rgba(10, 10, 10, 0.95) 100%);
+  border-bottom-color: rgba(60, 60, 60, 0.5);
+}
+
+body.night .hero::after {
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.8) 0%, rgba(10, 10, 10, 0.6) 50%, rgba(0, 0, 0, 0.95) 100%);
+}
+
+body.night .hero-content {
+  background: rgba(15, 15, 15, 0.85);
+  border-color: rgba(60, 60, 60, 0.4);
+}
+
+body.night .youth-card,
+body.night .edu-card,
+body.night .service-card,
+body.night .about-block {
+  background: rgba(15, 15, 15, 0.8);
+  border-color: rgba(60, 60, 60, 0.4);
+}
+
+body.night .youth-card:hover,
+body.night .edu-card:hover,
+body.night .service-card:hover,
+body.night .about-block:hover {
+  background: rgba(25, 25, 25, 0.9);
+  border-color: rgba(100, 100, 100, 0.5);
+}
+
+body.night .section-photo img {
+  border-color: rgba(60, 60, 60, 0.4);
+}
+
+body.night .footer {
+  background: linear-gradient(180deg, #0a0a0a 0%, #000000 100%);
+  border-top-color: rgba(60, 60, 60, 0.4);
+}
+
+body.night .dropdown-panel {
+  background: #0f0f0f;
+  border-color: rgba(60, 60, 60, 0.4);
+}
+
+body.night .control-btn {
+  background: rgba(30, 30, 30, 0.8);
+  border-color: rgba(80, 80, 80, 0.5);
+}
+
+body.night .register-btn {
+  background: linear-gradient(135deg, #404040 0%, #606060 100%);
+  border-color: #707070;
+}
+
+body.night .developer-card {
+  background: rgba(15, 15, 15, 0.85);
+  border-color: rgba(60, 60, 60, 0.4);
+}
+
+body.night .iban-text {
+  background: rgba(15, 15, 15, 0.8);
+  border-color: rgba(60, 60, 60, 0.4);
+}
+
+body.night .masonry-item {
+  background: rgba(15, 15, 15, 0.8);
+}
+
+body.night .cover-wrapper {
+  background: rgba(15, 15, 15, 0.8);
+  border-color: rgba(60, 60, 60, 0.4);
+}
+
+body.night .carousel-btn {
+  background: rgba(20, 20, 20, 0.9);
+  border-color: rgba(80, 80, 80, 0.5);
+}
+
+body.night .icon-wrapper {
+  background: linear-gradient(135deg, #1f1f1f 0%, #141414 100%);
+}
+
+body.night .map-container {
+  border-color: rgba(60, 60, 60, 0.4);
+}
+
+body.night .nav a:hover,
+body.night .nav-link:hover {
+  background: rgba(40, 40, 40, 0.8);
+}
+
+body.night .book-card {
+  background: rgba(15, 15, 15, 0.8);
+  border-color: rgba(60, 60, 60, 0.4);
+}
+
+body.night .book-card:hover {
+  background: rgba(25, 25, 25, 0.9);
+  border-color: rgba(100, 100, 100, 0.5);
+}
+
+body.night .book-title {
+  color: var(--white-soft);
+}
+
+#root {
+  width: 100%;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+section[id] {
+  scroll-margin-top: calc(var(--header-height) + 20px);
+}
+
+/* === CONTAINER === */
+.container {
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
+  padding-top: var(--header-height);
+  overflow-x: hidden;
+}

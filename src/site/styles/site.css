@@ -5,6 +5,8 @@
    with the admin panel styles.
    ========================================================== */
 
+@import './fonts.css';
+
 :root {
   --s-brand: #4b2683;
   --s-brand-dark: #351a5e;
@@ -20,12 +22,14 @@
   --s-shadow: 0 10px 30px rgba(36, 21, 64, 0.08);
   --s-shadow-hover: 0 16px 40px rgba(36, 21, 64, 0.14);
   --s-header-h: 72px;
-  --s-font: 'Noto Sans Georgian', 'Noto Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --s-font: 'Noto Sans Georgian', system-ui, -apple-system, 'Segoe UI', sans-serif;
 }
 
 html {
   scroll-behavior: smooth;
   scroll-padding-top: calc(var(--s-header-h) + 16px);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
 }
 
 body {
@@ -34,6 +38,9 @@ body {
 
 .site {
   min-height: 100vh;
+  min-height: 100svh;
+  overflow-x: clip;
+  -webkit-tap-highlight-color: transparent;
   display: flex;
   flex-direction: column;
   background: var(--s-bg);
@@ -177,16 +184,16 @@ body {
   position: sticky;
   top: 0;
   z-index: 50;
-  background: rgba(255, 255, 255, 0.96);
-  backdrop-filter: blur(8px);
+  background: #fff;
   border-bottom: 1px solid var(--s-line);
 }
 
 .s-header-inner {
+  width: min(1360px, 100% - 40px);
   height: var(--s-header-h);
   display: flex;
   align-items: center;
-  gap: 24px;
+  gap: 20px;
 }
 
 .site .s-logo {
@@ -202,8 +209,9 @@ body {
 .s-nav {
   display: flex;
   align-items: center;
-  gap: 4px;
+  gap: 2px;
   margin-left: auto;
+  min-width: 0;
 }
 
 .site .s-nav-link {
@@ -281,6 +289,7 @@ body {
 .s-hero {
   position: relative;
   min-height: min(78vh, 680px);
+  min-height: min(78svh, 680px);
   display: flex;
   align-items: flex-end;
   color: #fff;
@@ -309,8 +318,10 @@ body {
   position: relative;
   z-index: 1;
   padding-block: 80px 64px;
+}
+
+.s-hero-inner > * {
   max-width: 760px;
-  margin-left: max(20px, (100% - 1200px) / 2);
 }
 
 .site .s-hero h1 {
@@ -454,17 +465,19 @@ body {
 }
 
 .s-card-media--logo {
-  display: grid;
-  place-items: center;
-  padding: 24px;
+  aspect-ratio: 16 / 9;
   background: #fff;
   border-bottom: 1px solid var(--s-line);
 }
 
+.s-grid--3 .s-card-media--logo {
+  aspect-ratio: 4 / 3;
+}
+
 .site .s-card-media--logo img {
-  inset: 15%;
-  width: 70%;
-  height: 70%;
+  inset: 10% 12%;
+  width: 76%;
+  height: 80%;
   object-fit: contain;
 }
 
@@ -1120,28 +1133,31 @@ body {
 }
 
 /* === RESPONSIVE === */
-@media (max-width: 1280px) {
+/* Desktop header steps: drop the second button, then tighten, then switch to the menu button. */
+@media (max-width: 1440px) {
+  .s-nav-actions .s-btn--ghost {
+    display: none;
+  }
+}
+
+@media (max-width: 1320px) {
   .site .s-nav-link {
-    padding: 8px 9px;
+    padding: 8px 8px;
     font-size: 0.9rem;
   }
 
-  .s-header-inner {
-    gap: 16px;
+  .site .s-logo span {
+    font-size: 0.95rem;
   }
 }
 
 @media (max-width: 1100px) {
-  .s-nav-actions .s-btn--ghost {
-    display: none;
-  }
-
   .s-grid--4 {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
-@media (max-width: 960px) {
+@media (max-width: 1180px) {
   .site .s-burger {
     display: inline-block;
   }
@@ -1153,18 +1169,25 @@ body {
   .s-nav {
     position: fixed;
     inset: var(--s-header-h) 0 0 0;
-    display: none;
+    display: flex;
     flex-direction: column;
     align-items: stretch;
     gap: 4px;
     margin: 0;
-    padding: 20px;
+    padding: 20px 20px calc(24px + env(safe-area-inset-bottom));
     background: #fff;
     overflow-y: auto;
+    overscroll-behavior: contain;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-8px);
+    transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s;
   }
 
   .s-nav.is-open {
-    display: flex;
+    opacity: 1;
+    visibility: visible;
+    transform: none;
   }
 
   .site .s-nav-link {
@@ -1189,10 +1212,18 @@ body {
     margin: 16px 0 0;
   }
 
+  .site .s-nav-actions .s-btn {
+    padding: 14px 20px;
+    font-size: 1rem;
+  }
+
   .s-nav-actions .s-btn--ghost {
     display: inline-flex;
   }
 
+}
+
+@media (max-width: 960px) {
   .s-grid--3 {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -1227,8 +1258,97 @@ body {
 }
 
 @media (max-width: 640px) {
+  :root {
+    --s-header-h: 64px;
+  }
+
   .site {
     font-size: 16px;
+  }
+
+  .s-wrap,
+  .s-header-inner {
+    width: calc(100% - 32px);
+  }
+
+  .s-hero {
+    min-height: 72svh;
+  }
+
+  .s-hero-actions .s-btn {
+    flex: 1 1 100%;
+  }
+
+  .s-page-hero {
+    padding-block: 48px 32px;
+  }
+
+  .s-audience {
+    gap: 12px;
+  }
+
+  .s-audience-tile span {
+    left: 12px;
+    right: 12px;
+    bottom: 10px;
+    font-size: 0.95rem;
+  }
+
+  .s-photo-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .s-masonry {
+    columns: 2;
+    column-gap: 10px;
+  }
+
+  .site .s-masonry-item {
+    margin-bottom: 10px;
+  }
+
+  .s-with-toc {
+    padding-block: 32px;
+  }
+
+  .s-toc {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding: 0 0 8px;
+    border-left: 0;
+    scrollbar-width: none;
+  }
+
+  .site .s-toc a {
+    flex-shrink: 0;
+    background: var(--s-tint);
+    border-radius: 999px;
+    padding: 8px 14px;
+    white-space: nowrap;
+  }
+
+  .s-detail {
+    padding-block: 16px 40px;
+  }
+
+  .s-detail-actions .s-btn,
+  .s-cta-actions .s-btn {
+    flex: 1 1 auto;
+  }
+
+  .s-contact-list {
+    grid-template-columns: 1fr;
+    gap: 2px;
+  }
+
+  .s-contact-list dd {
+    margin-bottom: 12px;
+  }
+
+  .site .s-back-to-top {
+    right: 14px;
+    bottom: calc(14px + env(safe-area-inset-bottom));
   }
 
   .s-section {
@@ -1297,4 +1417,33 @@ body {
 
 .site .s-cta-band .s-btn--primary:hover {
   background: #ffc94d;
+}
+
+/* === small phones: keep logo + tools inside the header === */
+@media (max-width: 640px) {
+  .site .s-logo {
+    flex-shrink: 1;
+    min-width: 0;
+  }
+
+  .site .s-logo span {
+    font-size: 0.88rem;
+    line-height: 1.2;
+  }
+
+  .s-header-tools {
+    flex-shrink: 0;
+    gap: 6px;
+  }
+}
+
+@media (max-width: 400px) {
+  .site .s-logo span {
+    font-size: 0.8rem;
+  }
+
+  .site .s-logo img {
+    width: 34px;
+    height: 34px;
+  }
 }

@@ -1,0 +1,44 @@
+import { optimizedImages } from './imageManifest'
+
+export function renderHtml(html) {
+  return { __html: typeof html === 'string' ? html : '' }
+}
+
+export function extractIbanValue(ibanText) {
+  const matchedValue = ibanText.match(/[A-Z]{2}\d{2}[A-Z0-9]+/)
+  return matchedValue ? matchedValue[0] : ibanText
+}
+
+const RURAL_TOURISM_BOOK_COVER = '/assets/books/rural-tourism-guide-2026-cover.svg'
+
+export function getBookCover(book) {
+  return book.id === 4 ? RURAL_TOURISM_BOOK_COVER : book.cover
+}
+
+// Returns light WebP sources for an image when they exist, otherwise the original file.
+export function imageSources(src) {
+  const entry = optimizedImages[src]
+
+  if (!entry) {
+    return { src }
+  }
+
+  const [base, widths] = entry
+  const largest = widths[widths.length - 1]
+
+  return {
+    src: `${base}-${widths[0]}.webp`,
+    srcSet: widths.map((width) => `${base}-${width}.webp ${width}w`).join(', '),
+    large: `${base}-${largest}.webp`,
+  }
+}
+
+export function visibleGallery(gallery) {
+  return gallery
+    .filter((photo) => photo.src)
+    .map((photo) => ({
+      id: photo.id,
+      src: photo.src,
+      alt: photo.alt || photo.type || 'Scout photo',
+    }))
+}

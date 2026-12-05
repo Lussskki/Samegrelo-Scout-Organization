@@ -1,257 +1,120 @@
-import { useEffect, useRef, useState } from 'react'
+import { Link } from 'react-router-dom'
 
-import BackToTop from '../../components/BackToTop'
-import { fetchSiteContent, loadSiteContent, SITE_CONTENT_UPDATED_EVENT } from '../../content/siteContent'
-import { getLangCode } from './homeUtils'
-import MaintenancePage from './sections/MaintenancePage'
-import Header from './sections/Header'
-import Hero from './sections/Hero'
-import YouthProjects from './sections/YouthProjects'
-import PhotoDivider from './sections/PhotoDivider'
-import EducationProjects from './sections/EducationProjects'
-import Services from './sections/Services'
-import About from './sections/About'
-import Register from './sections/Register'
-import Books from './sections/Books'
-import Gallery from './sections/Gallery'
-import Lightbox from './sections/Lightbox'
-import Donation from './sections/Donation'
-import Developer from './sections/Developer'
-import Footer from './sections/Footer'
-import './styles/index.css'
+import Card from '../../site/components/Card'
+import Picture from '../../site/components/Picture'
+import { visibleGallery } from '../../site/helpers'
+import { audienceLinks, categories, HERO_IMAGE, SUMMER_CAMP_FORM_URL } from '../../site/structure'
+import { useSite } from '../../site/SiteContext'
 
 export default function HomePage() {
-  const [menuOpen, setMenuOpen] = useState(false)
-  const [lang, setLang] = useState('ქარ')
-  const [theme, setTheme] = useState('day')
-  const [selectedImgIndex, setSelectedImgIndex] = useState(null)
-  const [showFullPage, setShowFullPage] = useState(false)
-  const [adminContent, setAdminContent] = useState(loadSiteContent)
-  const [contentLoadFailed, setContentLoadFailed] = useState(false)
-  const [aboutOpen, setAboutOpen] = useState(false)
-  const [servicesOpen, setServicesOpen] = useState(false)
-  const [contactOpen, setContactOpen] = useState(false)
-  const lightboxTouchStart = useRef({ x: 0, y: 0 })
-
-  useEffect(() => {
-    fetchSiteContent()
-      .then((nextContent) => {
-        setAdminContent(nextContent)
-        setContentLoadFailed(false)
-      })
-      .catch(() => setContentLoadFailed(true))
-  }, [])
-
-  useEffect(() => {
-    const handleGalleryKey = (event) => {
-      const photoCount = adminContent.gallery.filter((photo) => photo.src).length
-
-      if (event.key === 'Escape') {
-        setSelectedImgIndex(null)
-        return
-      }
-
-      if (selectedImgIndex === null || photoCount === 0) {
-        return
-      }
-
-      if (event.key === 'ArrowRight') {
-        setSelectedImgIndex((previous) => (previous + 1) % photoCount)
-      }
-
-      if (event.key === 'ArrowLeft') {
-        setSelectedImgIndex((previous) => (previous - 1 + photoCount) % photoCount)
-      }
-    }
-
-    window.addEventListener('keydown', handleGalleryKey)
-    return () => window.removeEventListener('keydown', handleGalleryKey)
-  }, [adminContent.gallery, selectedImgIndex])
-
-  useEffect(() => {
-    document.body.style.overflow = menuOpen ? 'hidden' : ''
-    return () => {
-      document.body.style.overflow = ''
-    }
-  }, [menuOpen])
-
-  useEffect(() => {
-    document.body.className = theme === 'day' ? 'day' : 'night'
-  }, [theme])
-
-  useEffect(() => {
-    const loadPage = window.setTimeout(() => setShowFullPage(true), 1200)
-    return () => window.clearTimeout(loadPage)
-  }, [])
-
-  useEffect(() => {
-    const refreshAdminContent = async () => {
-      try {
-        const nextContent = await fetchSiteContent()
-        setAdminContent(nextContent)
-        setContentLoadFailed(false)
-      } catch {
-        setContentLoadFailed(true)
-      }
-    }
-
-    window.addEventListener(SITE_CONTENT_UPDATED_EVENT, refreshAdminContent)
-
-    return () => {
-      window.removeEventListener(SITE_CONTENT_UPDATED_EVENT, refreshAdminContent)
-    }
-  }, [])
-
-  if (contentLoadFailed) {
-    return <MaintenancePage />
+  const { content, t, text } = useSite()
+  const hero = {
+    title: t('heroTitle') || content.hero.title,
+    text: t('heroText') || content.hero.text,
+    button: t('heroButton') || content.hero.button,
   }
-
-  const langCode = getLangCode(lang)
-  const langContent = adminContent.translations[langCode] ?? adminContent.translations.ka
-  const heroContent = {
-    title: langContent.heroTitle || adminContent.hero.title,
-    text: langContent.heroText || adminContent.hero.text,
-    button: langContent.heroButton || adminContent.hero.button,
-  }
-  const visibleGalleryPhotos = adminContent.gallery
-    .filter((photo) => photo.src)
-    .map((photo) => ({
-      id: photo.id,
-      src: photo.src,
-      alt: photo.alt || photo.type || 'Scout photo',
-    }))
-  const contactContent = adminContent.contact
-
-  const closeAllDropdowns = () => {
-    setAboutOpen(false)
-    setServicesOpen(false)
-    setContactOpen(false)
-  }
-
-  const closeMobileMenu = () => {
-    setMenuOpen(false)
-    closeAllDropdowns()
-  }
-
-  const canUseHoverMenu = () => window.matchMedia('(hover: hover) and (pointer: fine)').matches
-
-  const toggleDropdown = (dropdown) => {
-    if (canUseHoverMenu() && !menuOpen) {
-      return
-    }
-
-    setAboutOpen((current) => (dropdown === 'about' ? !current : false))
-    setServicesOpen((current) => (dropdown === 'services' ? !current : false))
-    setContactOpen((current) => (dropdown === 'contact' ? !current : false))
-  }
-
-  const nextPhoto = (event) => {
-    event?.stopPropagation()
-    if (visibleGalleryPhotos.length === 0) {
-      return
-    }
-
-    setSelectedImgIndex((previous) => (previous + 1) % visibleGalleryPhotos.length)
-  }
-
-  const prevPhoto = (event) => {
-    event?.stopPropagation()
-    if (visibleGalleryPhotos.length === 0) {
-      return
-    }
-
-    setSelectedImgIndex((previous) => (previous - 1 + visibleGalleryPhotos.length) % visibleGalleryPhotos.length)
-  }
-
-  const handleLightboxTouchStart = (event) => {
-    const touch = event.changedTouches[0]
-
-    lightboxTouchStart.current = {
-      x: touch.clientX,
-      y: touch.clientY,
-    }
-  }
-
-  const handleLightboxTouchEnd = (event) => {
-    event.stopPropagation()
-
-    const touch = event.changedTouches[0]
-    const deltaX = touch.clientX - lightboxTouchStart.current.x
-    const deltaY = touch.clientY - lightboxTouchStart.current.y
-
-    if (Math.abs(deltaX) < 50 || Math.abs(deltaX) < Math.abs(deltaY)) {
-      return
-    }
-
-    if (deltaX < 0) {
-      nextPhoto()
-      return
-    }
-
-    prevPhoto()
-  }
+  const currentProjects = categories.projects.items.filter((item) => item.status === 'current')
+  const photos = visibleGallery(content.gallery).slice(0, 6)
 
   return (
-    <div className="container">
-      <Header
-        langContent={langContent}
-        lang={lang}
-        setLang={setLang}
-        theme={theme}
-        setTheme={setTheme}
-        menuOpen={menuOpen}
-        setMenuOpen={setMenuOpen}
-        aboutOpen={aboutOpen}
-        setAboutOpen={setAboutOpen}
-        servicesOpen={servicesOpen}
-        setServicesOpen={setServicesOpen}
-        contactOpen={contactOpen}
-        setContactOpen={setContactOpen}
-        closeAllDropdowns={closeAllDropdowns}
-        closeMobileMenu={closeMobileMenu}
-        canUseHoverMenu={canUseHoverMenu}
-        toggleDropdown={toggleDropdown}
-      />
+    <>
+      <section className="s-hero">
+        <Picture src={HERO_IMAGE} alt="" large sizes="100vw" className="s-hero-img" eager />
+        <div className="s-hero-inner s-wrap">
+          <p className="s-eyebrow">{text.tagline}</p>
+          <h1>{hero.title}</h1>
+          <p className="s-hero-text">{hero.text}</p>
+          <div className="s-hero-actions">
+            <a href={SUMMER_CAMP_FORM_URL} target="_blank" rel="noopener noreferrer" className="s-btn s-btn--primary s-btn--lg">
+              {hero.button}
+            </a>
+            <Link to="/programs" className="s-btn s-btn--light s-btn--lg">{text.exploreProgrammes}</Link>
+          </div>
+        </div>
+      </section>
 
-      <main>
-        <Hero heroContent={heroContent} />
+      <section className="s-section s-wrap">
+        <div className="s-section-head">
+          <h2>{text.iAm}</h2>
+          <p>{text.iAmIntro}</p>
+        </div>
+        <div className="s-audience">
+          {audienceLinks.map((item) => (
+            <Link key={item.key} to={item.to} className="s-audience-tile">
+              <Picture src={item.image} alt="" sizes="(max-width: 700px) 50vw, 25vw" />
+              <span>{text[item.key]}</span>
+            </Link>
+          ))}
+        </div>
+      </section>
 
-        {showFullPage && (
-          <>
-            <YouthProjects langContent={langContent} setSelectedImgIndex={setSelectedImgIndex} />
-            <PhotoDivider src="/assets/photos/chveni-fotoebi/ch.jpeg" />
-            <EducationProjects langContent={langContent} />
-            <Services langContent={langContent} />
-            <PhotoDivider src="/assets/photos/chveni-fotoebi/ch2.jpeg" />
-            <About langContent={langContent} />
-            <PhotoDivider src="/assets/photos/chveni-fotoebi/tent-city.jfif" />
-            <Register langContent={langContent} />
-            <Books langContent={langContent} />
-            <Gallery
-              langContent={langContent}
-              visibleGalleryPhotos={visibleGalleryPhotos}
-              setSelectedImgIndex={setSelectedImgIndex}
+      <section className="s-section s-section--tint">
+        <div className="s-wrap">
+          <div className="s-section-head s-section-head--row">
+            <div>
+              <h2>{text.programs}</h2>
+              <p>{text.programsIntro}</p>
+            </div>
+            <Link to="/programs" className="s-link">{text.seeAll} →</Link>
+          </div>
+          <div className="s-grid s-grid--4">
+            {categories.programs.items.map((item) => (
+              <Card key={item.slug} to={`/programs/${item.slug}`} image={item.image} title={t(item.t)} cta={text.learnMore} />
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="s-section s-wrap">
+        <div className="s-section-head s-section-head--row">
+          <div>
+            <h2>{t('youthTitle')}</h2>
+            <p>{text.projectsIntro}</p>
+          </div>
+          <Link to="/projects" className="s-link">{text.seeAll} →</Link>
+        </div>
+        <div className="s-grid s-grid--2">
+          {currentProjects.map((item) => (
+            <Card
+              key={item.slug}
+              to={`/projects/${item.slug}`}
+              image={item.image}
+              logo={item.logo}
+              title={t(item.t)}
+              badge={text.current}
+              cta={text.learnMore}
             />
+          ))}
+        </div>
+      </section>
 
-            {selectedImgIndex !== null && (
-              <Lightbox
-                photo={visibleGalleryPhotos[selectedImgIndex]}
-                setSelectedImgIndex={setSelectedImgIndex}
-                prevPhoto={prevPhoto}
-                nextPhoto={nextPhoto}
-                handleLightboxTouchStart={handleLightboxTouchStart}
-                handleLightboxTouchEnd={handleLightboxTouchEnd}
-              />
-            )}
+      <section className="s-section s-section--tint">
+        <div className="s-wrap">
+          <div className="s-section-head s-section-head--row">
+            <h2>{text.gallery}</h2>
+            <Link to="/gallery" className="s-link">{text.seeAllPhotos} →</Link>
+          </div>
+          <div className="s-photo-strip">
+            {photos.map((photo, index) => (
+              <Link key={photo.id} to={`/gallery?photo=${index}`} className="s-photo-strip-item">
+                <Picture src={photo.src} alt={photo.alt} sizes="(max-width: 700px) 50vw, 16vw" />
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
 
-            <Donation langContent={langContent} donation={adminContent.donation} />
-            <Developer langContent={langContent} />
-            <Footer langContent={langContent} contactContent={contactContent} />
-          </>
-        )}
-      </main>
-
-      <BackToTop />
-    </div>
+      <section className="s-section s-wrap">
+        <div className="s-cta-band">
+          <div>
+            <h2>{t('registerSubtitle')}</h2>
+          </div>
+          <div className="s-cta-actions">
+            <Link to="/join" className="s-btn s-btn--primary s-btn--lg">{text.join}</Link>
+            <Link to="/support" className="s-btn s-btn--light s-btn--lg">{text.support}</Link>
+          </div>
+        </div>
+      </section>
+    </>
   )
 }

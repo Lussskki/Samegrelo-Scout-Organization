@@ -59,7 +59,8 @@ export const categories = {
   services: {
     titleKey: 'services',
     introKey: 'servicesIntro',
-    image: '/assets/photos/chveni-fotoebi/11.jpeg',
+    image: '/assets/photos/chveni-fotoebi/10.jpg',
+    imagePosition: '50% 62%',
     items: [
       { slug: 'schools', t: 'service3', d: ['service3D'], image: '/assets/photos/chveni-fotoebi/12.jpeg' },
       { slug: 'eco-tours', t: 'service4', d: ['service4D'], image: '/assets/photos/chveni-fotoebi/11.jpeg' },

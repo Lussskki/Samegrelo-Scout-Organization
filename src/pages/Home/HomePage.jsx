@@ -15,8 +15,8 @@ import guide from '/assets/photos/megzuri-logo.jfif'
 import aboutUsLogo from '/assets/ABOUTUS.png'
 import servicesLogo from '/assets/SERVICES.png'
 
-import { fetchSiteContent, loadSiteContent, SITE_CONTENT_UPDATED_EVENT } from '../Content/siteContent'
-import './App.css'
+import { fetchSiteContent, loadSiteContent, SITE_CONTENT_UPDATED_EVENT } from '../../content/siteContent'
+import './HomePage.css'
 
 const RURAL_TOURISM_BOOK_COVER = '/assets/books/rural-tourism-guide-2026-cover.svg'
 const SUMMER_CAMP_FORM_URL = 'https://forms.gle/eXG26qUKjm3jxCbC7'

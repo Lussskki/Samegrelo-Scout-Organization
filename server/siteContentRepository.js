@@ -7,7 +7,7 @@
 import {
   defaultSiteContent,
   normalizeSiteContent,
-} from '../src/Content/siteContentSchema.js'
+} from '../src/content/siteContentSchema.js'
 
 // const CONTENT_ID = 'primary'
 // const COLLECTION_NAME = 'site_content'

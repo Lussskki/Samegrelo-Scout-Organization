@@ -5,13 +5,13 @@ import {
   isHtmlField,
   parseTranslationValue,
   unwrapSingleParagraph,
-} from '../Content/siteContentSchema'
+} from '../../content/siteContentSchema'
 import {
   fetchSiteContent,
   loadSiteContent,
   saveSiteContent,
   uploadSiteImage,
-} from '../Content/siteContent'
+} from '../../content/siteContent'
 import { RichTextEditor } from './RichTextEditor'
 import './Admin.css'
 

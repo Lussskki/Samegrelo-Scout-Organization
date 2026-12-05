@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom'
 
 import PageHero from '../../site/components/PageHero'
-import { renderHtml } from '../../site/helpers'
+import { renderHtml, withoutContactLink } from '../../site/helpers'
 import { REGISTER_FORM_URL, SUMMER_CAMP_FORM_URL } from '../../site/structure'
 import { useSite } from '../../site/SiteContext'
 
@@ -30,7 +30,7 @@ export default function JoinPage() {
         <div className="s-wrap s-grid s-grid--2">
           <div className="s-panel">
             <h2>{t('service1')}</h2>
-            <div className="s-rich" dangerouslySetInnerHTML={renderHtml(t('service1D'))} />
+            <div className="s-rich" dangerouslySetInnerHTML={renderHtml(withoutContactLink(t('service1D')))} />
             <Link to="/programs/scout-school" className="s-link">{text.learnMore} →</Link>
           </div>
           <div className="s-panel">

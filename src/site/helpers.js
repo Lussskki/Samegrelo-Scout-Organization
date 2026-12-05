@@ -18,6 +18,13 @@ export function tidyText(value) {
     .join('')
 }
 
+// Admin texts end with a "დაგვიკავშირდით, +995..." link. The page already has a call button, so it is hidden here.
+export function withoutContactLink(html) {
+  return typeof html === 'string'
+    ? html.replace(/(\s*<br\s*\/?>)*\s*<a\b[^>]*card-contact-link[^>]*>[\s\S]*?<\/a>/gi, '')
+    : html
+}
+
 // Links to other sites inside admin texts open in a new tab, so visitors don't lose the page.
 export function renderHtml(html) {
   if (typeof html !== 'string') {

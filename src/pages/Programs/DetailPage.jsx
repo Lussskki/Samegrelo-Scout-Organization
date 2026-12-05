@@ -2,7 +2,7 @@ import { Link, useNavigate, useParams } from 'react-router-dom'
 
 import Card from '../../site/components/Card'
 import Picture from '../../site/components/Picture'
-import { renderHtml } from '../../site/helpers'
+import { renderHtml, withoutContactLink } from '../../site/helpers'
 import { categories, PHOTO_LINKS, REGISTER_FORM_URL } from '../../site/structure'
 import { useSite } from '../../site/SiteContext'
 import NotFoundPage from '../NotFoundPage'
@@ -45,7 +45,7 @@ export default function DetailPage({ category }) {
           {item.status && <span className="s-badge s-badge--inline">{text[item.status]}</span>}
           <h1>{t(item.t)}</h1>
           {item.d.map((key) => (
-            <div key={key} className="s-rich" onClick={handleTextClick} dangerouslySetInnerHTML={renderHtml(t(key))} />
+            <div key={key} className="s-rich" onClick={handleTextClick} dangerouslySetInnerHTML={renderHtml(withoutContactLink(t(key)))} />
           ))}
           <div className="s-detail-actions">
             {category === 'programs' && (

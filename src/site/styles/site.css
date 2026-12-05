@@ -1575,3 +1575,8 @@ body {
     gap: 14px;
   }
 }
+
+/* winter hero photo is portrait: keep the two scouts with the map in view */
+.s-hero-img {
+  object-position: 50% 38%;
+}

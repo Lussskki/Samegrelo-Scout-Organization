@@ -13,7 +13,18 @@ export const SOCIAL_LINKS = [
 export const MAP_EMBED_URL =
   'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2960.140492091809!2d41.8297427!3d42.4977788!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x405c2506c0f5b005%3A0xe6ae831db81149c0!2z4YOV4YOU4YOi4YOU4YO_4YOY4YOc4YOQ4YO_4YWYIC8gVmV0ZXJpbmFyaWFu!5e0!3m2!1sen!2sge!4v1705312345678'
 
-export const HERO_IMAGE = '/assets/photos/chveni-fotoebi/3.jpg'
+// Winter camp season: the snowy Polar Express camp photo fits the "ზამთრის ბანაკი" hero.
+export const HERO_IMAGE = '/assets/photos/chveni-fotoebi/2.jpeg'
+
+// Photos that sit in /assets/photos but were never added to the admin gallery.
+// They are shown after the admin photos; a photo already in the admin list is not repeated.
+export const EXTRA_GALLERY = [
+  { id: 'extra-tent-city', src: '/assets/photos/chveni-fotoebi/tent-city.jfif', alt: 'Tent City, Deja Vu' },
+  { id: 'extra-ch', src: '/assets/photos/chveni-fotoebi/ch.jpeg', alt: 'Evening at the camp' },
+  { id: 'extra-ch2', src: '/assets/photos/chveni-fotoebi/ch2.jpeg', alt: 'Scouts gathering' },
+  { id: 'extra-ushguli', src: '/assets/photos/ushguli.jpg', alt: 'Ushguli' },
+  { id: 'extra-dadiani', src: '/assets/photos/dadianebis-sasakhle-palace-of-dadiani.jpg', alt: 'Dadiani Palace, Zugdidi' },
+]
 
 export const categories = {
   programs: {

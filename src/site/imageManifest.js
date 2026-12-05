@@ -1,6 +1,20 @@
 // Generated list of images that have light WebP copies in /assets/optimized.
 // Original files stay in place because saved site content still points to them.
 export const optimizedImages = {
+  "/assets/photos/ushguli.jpg": [
+    "/assets/optimized/photos/ushguli",
+    [
+      480,
+      1600
+    ]
+  ],
+  "/assets/photos/dadianebis-sasakhle-palace-of-dadiani.jpg": [
+    "/assets/optimized/photos/dadianebis-sasakhle-palace-of-dadiani",
+    [
+      480,
+      1600
+    ]
+  ],
   "/assets/AVATAR2020.jpg": [
     "/assets/optimized/AVATAR2020",
     [

@@ -58,7 +58,7 @@ export default function Footer() {
         <span>© {new Date().getFullYear()} {text.siteName}</span>
         <span>
           {text.madeBy}{' '}
-          <a href="https://github.com/Lussskki" target="_blank" rel="noopener noreferrer">{t('developerName')}</a>
+          <Link to="/about#developer">{t('developerName')}</Link>
         </span>
       </div>
     </footer>

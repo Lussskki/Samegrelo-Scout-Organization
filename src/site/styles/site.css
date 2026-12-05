@@ -1580,3 +1580,40 @@ body {
 .s-hero-img {
   object-position: 50% 38%;
 }
+
+/* site author block on the about page */
+.s-developer {
+  display: grid;
+  grid-template-columns: 160px 1fr;
+  gap: 24px;
+  align-items: start;
+  padding: 24px;
+  background: var(--s-surface);
+  border: 1px solid var(--s-line);
+}
+
+.s-developer-photo {
+  width: 160px;
+  height: 160px;
+  object-fit: cover;
+}
+
+.site .s-developer h3 {
+  margin-bottom: 8px;
+  color: var(--s-brand);
+}
+
+.s-developer-contact {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  margin-top: 12px;
+  font-weight: 600;
+}
+
+@media (max-width: 640px) {
+  .s-developer {
+    grid-template-columns: 1fr;
+    justify-items: start;
+  }
+}

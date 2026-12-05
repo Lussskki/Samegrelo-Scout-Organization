@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useSearchParams } from 'react-router-dom'
 
 import Card from '../../site/components/Card'
 import PageHero from '../../site/components/PageHero'
@@ -9,19 +9,22 @@ const FILTERS = ['all', 'current', 'completed']
 
 export default function CategoryPage({ category }) {
   const { t, text } = useSite()
-  const [filter, setFilter] = useState('all')
+  const [params, setParams] = useSearchParams()
   const section = categories[category]
-  const hasStatus = section.items.some((item) => item.status)
+  const filters = FILTERS.filter((option) => option === 'all' || section.items.some((item) => item.status === option))
+  const hasStatus = filters.length > 2
+  const filter = hasStatus && filters.includes(params.get('filter')) ? params.get('filter') : 'all'
+  const setFilter = (option) => setParams(option === 'all' ? {} : { filter: option }, { replace: true })
   const items = section.items.filter((item) => filter === 'all' || item.status === filter)
 
   return (
     <>
-      <PageHero title={text[section.titleKey]} intro={text[section.introKey]} image={section.image} />
+      <PageHero title={text[section.titleKey]} intro={text[section.introKey]} image={section.image} imagePosition={section.imagePosition} />
 
       <section className="s-section s-wrap">
         {hasStatus && (
           <div className="s-filters" role="group" aria-label={text[section.titleKey]}>
-            {FILTERS.map((option) => (
+            {filters.map((option) => (
               <button
                 key={option}
                 type="button"

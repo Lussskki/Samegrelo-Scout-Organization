@@ -26,8 +26,8 @@ function MaintenancePage() {
     <main className="s-maintenance">
       <div className="s-maintenance-card" aria-live="polite">
         <img src="/assets/icon-64.png" alt="Samegrelo Scouts" width="64" height="64" />
-        <p>საიტი დროებით ახლდება</p>
-        <h1>მონაცემები იტვირთება, გთხოვთ სცადოთ ცოტა ხანში.</h1>
+        <p>საიტზე ტექნიკური სამუშაოებია</p>
+        <h1>ცოტა ხანში ისევ შემოგვიარეთ.</h1>
         <span>Scouts of Samegrelo</span>
       </div>
     </main>
@@ -68,8 +68,18 @@ export default function SiteLayout() {
       }
     }
 
-    window.scrollTo({ top: 0 })
+    window.scrollTo({ top: 0, behavior: 'instant' })
   }, [location.pathname, location.hash])
+
+  // Each page gets its own browser tab title, taken from its main heading.
+  useEffect(() => {
+    const frame = window.requestAnimationFrame(() => {
+      const heading = document.querySelector('.s-main h1')?.textContent?.trim()
+      const siteName = ui[lang].siteName
+      document.title = heading && location.pathname !== '/' ? `${heading} | ${siteName}` : siteName
+    })
+    return () => window.cancelAnimationFrame(frame)
+  }, [location.pathname, lang, content])
 
   const value = useMemo(() => {
     const langContent = content.translations[lang] ?? content.translations.ka

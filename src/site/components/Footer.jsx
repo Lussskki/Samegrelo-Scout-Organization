@@ -30,7 +30,7 @@ export default function Footer() {
           <ul className="s-footer-list">
             <li><a href={`tel:${contact.phone.replace(/\s/g, '')}`}>{contact.phone}</a></li>
             <li><a href={`mailto:${contact.email}`}>{contact.email}</a></li>
-            <li><Link to="/contact">{t('location')}</Link></li>
+            <li><Link to="/contact#location">{t('location')}</Link></li>
           </ul>
         </div>
 
@@ -43,6 +43,8 @@ export default function Footer() {
             <li><Link to="/services">{text.services}</Link></li>
             <li><Link to="/gallery">{text.gallery}</Link></li>
             <li><Link to="/library">{text.library}</Link></li>
+            <li><Link to="/join">{text.join}</Link></li>
+            <li><Link to="/support">{text.support}</Link></li>
           </ul>
         </div>
 

@@ -19,7 +19,8 @@ export const categories = {
   programs: {
     titleKey: 'programs',
     introKey: 'programsIntro',
-    image: '/assets/photos/chveni-fotoebi/17.jpeg',
+    image: '/assets/photos/dgis-banaki.jpg',
+    imagePosition: '50% 50%',
     items: [
       { slug: 'scout-school', t: 'service1', d: ['service1D'], image: '/assets/photos/chveni-fotoebi/17.jpeg' },
       { slug: 'camps', t: 'service2', d: ['service2D'], image: '/assets/photos/chveni-fotoebi/14.jpeg' },
@@ -32,8 +33,8 @@ export const categories = {
     introKey: 'projectsIntro',
     image: '/assets/photos/chveni-fotoebi/13.jpeg',
     items: [
-      { slug: 'intercamp-2026', t: 'youthCard1T', d: ['youthCard1D'], image: '/assets/Intercamp.png', logo: true, status: 'current' },
-      { slug: 'megzuri', t: 'youthCard3T', d: ['youthCard3D'], image: '/assets/photos/megzuri.jpg', logo: true, status: 'current' },
+      { slug: 'intercamp-2026', t: 'youthCard1T', d: ['youthCard1D'], image: '/assets/Intercamp.png', logo: true, status: 'completed' },
+      { slug: 'megzuri', t: 'youthCard3T', d: ['youthCard3D'], image: '/assets/photos/megzuri.jpg', logo: true, status: 'completed' },
       { slug: 'covid-19', t: 'eduCard1T', d: ['eduCard1D'], image: '/assets/REDCROSS.png', logo: true, status: 'completed' },
       { slug: 'avatar-camp', t: 'eduCard2T', d: ['eduCard2D'], image: '/assets/AVATAR2020.jpg', logo: true, status: 'completed' },
       { slug: 'mova-jamboree', t: 'eduCard3T', d: ['eduCard3D'], image: '/assets/MOVA.jpg', logo: true, status: 'completed' },
@@ -68,7 +69,7 @@ export const audienceLinks = [
   { key: 'forParents', to: '/programs', image: '/assets/photos/chveni-fotoebi/2.jpeg' },
   { key: 'forSchools', to: '/services/schools', image: '/assets/photos/chveni-fotoebi/12.jpeg' },
   { key: 'forGuests', to: '/services/hostel', image: '/assets/photos/chveni-fotoebi/16.jpeg' },
-  { key: 'forPartners', to: '/projects', image: '/assets/photos/scouts.jfif' },
+  { key: 'forPartners', to: '/support', image: '/assets/photos/scouts.jfif' },
 ]
 
 // Gallery photos that some project texts open directly (same indexes as the old site).

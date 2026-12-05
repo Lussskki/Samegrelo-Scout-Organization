@@ -1,17 +1,17 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link, NavLink } from 'react-router-dom'
 
 import { useSite } from '../SiteContext'
 
 export default function Header() {
-  const { lang, setLang, text } = useSite()
+  const { content, lang, setLang, text } = useSite()
+  const phone = content.contact?.phone ?? ''
   const [menuOpen, setMenuOpen] = useState(false)
-  const [mediaOpen, setMediaOpen] = useState(false)
+  const burgerRef = useRef(null)
 
   const closeOnLinkClick = (event) => {
     if (event.target.closest('a')) {
       setMenuOpen(false)
-      setMediaOpen(false)
     }
   }
 
@@ -20,6 +20,22 @@ export default function Header() {
     return () => {
       document.body.style.overflow = ''
     }
+  }, [menuOpen])
+
+  useEffect(() => {
+    if (!menuOpen) {
+      return undefined
+    }
+
+    const onKeyDown = (event) => {
+      if (event.key === 'Escape') {
+        setMenuOpen(false)
+        burgerRef.current?.focus()
+      }
+    }
+
+    document.addEventListener('keydown', onKeyDown)
+    return () => document.removeEventListener('keydown', onKeyDown)
   }, [menuOpen])
 
   const navClass = ({ isActive }) => `s-nav-link ${isActive ? 'is-active' : ''}`
@@ -38,25 +54,8 @@ export default function Header() {
           <NavLink to="/projects" className={navClass}>{text.projects}</NavLink>
           <NavLink to="/services" className={navClass}>{text.services}</NavLink>
 
-          <div
-            className={`s-dropdown ${mediaOpen ? 'is-open' : ''}`}
-            onMouseEnter={() => setMediaOpen(true)}
-            onMouseLeave={() => setMediaOpen(false)}
-          >
-            <button
-              type="button"
-              className="s-nav-link"
-              aria-expanded={mediaOpen}
-              onClick={() => setMediaOpen((open) => !open)}
-            >
-              {text.media} <span aria-hidden="true">▾</span>
-            </button>
-            <div className="s-dropdown-panel">
-              <NavLink to="/gallery" className={navClass}>{text.gallery}</NavLink>
-              <NavLink to="/library" className={navClass}>{text.library}</NavLink>
-            </div>
-          </div>
-
+          <NavLink to="/gallery" className={navClass}>{text.gallery}</NavLink>
+          <NavLink to="/library" className={({ isActive }) => `${navClass({ isActive })} s-nav-mobile-only`}>{text.library}</NavLink>
           <NavLink to="/contact" className={navClass}>{text.contact}</NavLink>
 
           <div className="s-nav-actions">
@@ -66,16 +65,24 @@ export default function Header() {
         </nav>
 
         <div className="s-header-tools">
+          {phone && (
+            <a href={`tel:${phone.replace(/\s/g, '')}`} className="s-call" aria-label={`${text.call} ${phone}`}>
+              <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+                <path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z" />
+              </svg>
+            </a>
+          )}
           <button
             type="button"
             className="s-lang"
             onClick={() => setLang(lang === 'ka' ? 'en' : 'ka')}
             aria-label={lang === 'ka' ? 'Switch to English' : 'ქართულზე გადართვა'}
           >
-            {lang === 'ka' ? 'ENG' : 'ქარ'}
+            {lang === 'ka' ? 'ENG' : 'ქართ'}
           </button>
           <button
             type="button"
+            ref={burgerRef}
             className="s-burger"
             aria-label={menuOpen ? text.close : text.menu}
             aria-expanded={menuOpen}

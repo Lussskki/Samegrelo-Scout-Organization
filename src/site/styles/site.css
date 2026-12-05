@@ -15,7 +15,7 @@
   --s-gold-hover: #e09d3d;
   --s-rust: #a5481f;
   --s-ink: #2b2118;
-  --s-muted: #6b5a48;
+  --s-muted: #5e4e3d;
   --s-line: #d3c09a;
   --s-bg: #ece0c5;
   --s-tint: #e2d2ae;
@@ -877,7 +877,8 @@ body {
 /* === LIBRARY === */
 .s-books {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(180px, 240px));
+  justify-content: center;
   gap: 24px;
 }
 
@@ -1139,7 +1140,7 @@ body {
 
 /* === RESPONSIVE === */
 /* Desktop header steps: drop the second button, then tighten, then switch to the menu button. */
-@media (max-width: 1440px) {
+@media (min-width: 1181px) and (max-width: 1339px) {
   .s-nav-actions .s-btn--ghost {
     display: none;
   }
@@ -1450,5 +1451,127 @@ body {
   .site .s-logo img {
     width: 34px;
     height: 34px;
+  }
+}
+
+/* === QA fixes (2026-12-05) === */
+html {
+  background: var(--s-bark);
+}
+
+body {
+  background: var(--s-bg);
+}
+
+.s-donate-list {
+  display: grid;
+  gap: 2px;
+}
+
+.s-donate-list dt {
+  color: var(--s-muted);
+  font-size: 0.9rem;
+}
+
+.s-donate-list dd + dt {
+  margin-top: 10px;
+}
+
+.site .s-steps {
+  margin-bottom: 36px;
+}
+
+/* four items in a three column grid would leave one card alone */
+.s-grid--3:has(> :nth-child(4):last-child) {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+@media (max-width: 1100px) {
+  .s-grid--3:has(> :nth-child(4):last-child) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 480px) {
+  .s-grid--3:has(> :nth-child(4):last-child) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.s-page-hero-img {
+  object-position: var(--s-hero-pos, 50% 35%);
+}
+
+@media (max-width: 1180px) {
+  .site .s-lang,
+  .site .s-burger {
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  .s-dropdown-panel {
+    padding-left: 0 !important;
+  }
+}
+
+@media (max-width: 640px) {
+  .s-footer-list a,
+  .s-breadcrumb a,
+  .site .s-link {
+    display: inline-block;
+    padding-block: 8px;
+  }
+}
+
+@media (max-width: 640px) {
+  .s-books {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* phone button and library link only show on small screens */
+.site .s-call {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  border: 1px solid var(--s-line);
+  background: var(--s-surface);
+  color: var(--s-brand);
+}
+
+.site .s-nav-mobile-only {
+  display: none;
+}
+
+@media (max-width: 1180px) {
+  .site .s-call {
+    display: inline-flex;
+  }
+
+  .site .s-nav-mobile-only {
+    display: block;
+  }
+}
+
+/* desktop header with both buttons: tighter spacing so it fits from 1340px */
+@media (min-width: 1181px) and (max-width: 1520px) {
+  .site .s-nav-link {
+    padding: 8px 8px;
+  }
+
+  .site .s-nav-actions .s-btn {
+    padding: 9px 14px;
+    font-size: 0.9rem;
+  }
+
+  .s-nav-actions {
+    margin-left: 6px;
+    gap: 6px;
+  }
+
+  .s-header-inner {
+    gap: 14px;
   }
 }

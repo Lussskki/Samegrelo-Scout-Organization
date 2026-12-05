@@ -13,12 +13,19 @@ export function tidyText(value) {
       ? part
       : part
         .replace(/\s+[-–—]\s+/g, ', ')
-        .replace(/([^\d\s/]):(\s|&nbsp;)/g, '$1$2')))
+        .replace(/([^\d\s/]):(?=\s|&nbsp;|$)/g, '$1')))
     .join('')
 }
 
+// Links to other sites inside admin texts open in a new tab, so visitors don't lose the page.
 export function renderHtml(html) {
-  return { __html: typeof html === 'string' ? html : '' }
+  if (typeof html !== 'string') {
+    return { __html: '' }
+  }
+
+  return {
+    __html: html.replace(/<a\s+(?![^>]*\btarget=)([^>]*\bhref=["']https?:\/\/[^>]*)>/gi, '<a target="_blank" rel="noopener noreferrer" $1>'),
+  }
 }
 
 export function extractIbanValue(ibanText) {

@@ -3,14 +3,14 @@ import { Link, useNavigate, useParams } from 'react-router-dom'
 import Card from '../../site/components/Card'
 import Picture from '../../site/components/Picture'
 import { renderHtml } from '../../site/helpers'
-import { categories, PHOTO_LINKS } from '../../site/structure'
+import { categories, PHOTO_LINKS, REGISTER_FORM_URL } from '../../site/structure'
 import { useSite } from '../../site/SiteContext'
 import NotFoundPage from '../NotFoundPage'
 
 export default function DetailPage({ category }) {
   const { slug } = useParams()
   const navigate = useNavigate()
-  const { t, text } = useSite()
+  const { content, t, text } = useSite()
   const section = categories[category]
   const item = section.items.find((entry) => entry.slug === slug)
 
@@ -18,6 +18,7 @@ export default function DetailPage({ category }) {
     return <NotFoundPage />
   }
 
+  const phone = content.contact?.phone ?? ''
   const others = section.items.filter((entry) => entry.slug !== slug).slice(0, 3)
 
   const handleTextClick = (event) => {
@@ -47,8 +48,13 @@ export default function DetailPage({ category }) {
             <div key={key} className="s-rich" onClick={handleTextClick} dangerouslySetInnerHTML={renderHtml(t(key))} />
           ))}
           <div className="s-detail-actions">
-            <Link to="/join" className="s-btn s-btn--primary">{text.join}</Link>
-            <Link to="/contact" className="s-btn s-btn--ghost">{text.contact}</Link>
+            {category === 'programs' && (
+              <a href={REGISTER_FORM_URL} target="_blank" rel="noopener noreferrer" className="s-btn s-btn--primary">{text.openForm}</a>
+            )}
+            <a href={`tel:${phone.replace(/\s/g, '')}`} className={`s-btn ${category === 'programs' ? 's-btn--ghost' : 's-btn--primary'}`}>
+              {text.call} {phone}
+            </a>
+            {category !== 'programs' && <Link to="/contact" className="s-btn s-btn--ghost">{text.contact}</Link>}
           </div>
         </div>
       </article>

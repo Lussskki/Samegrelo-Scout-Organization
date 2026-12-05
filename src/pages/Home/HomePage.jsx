@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom'
 import Card from '../../site/components/Card'
 import Picture from '../../site/components/Picture'
 import { visibleGallery } from '../../site/helpers'
-import { audienceLinks, categories, HERO_IMAGE, SUMMER_CAMP_FORM_URL } from '../../site/structure'
+import { audienceLinks, categories, HERO_IMAGE, REGISTER_FORM_URL, SUMMER_CAMP_FORM_URL } from '../../site/structure'
 import { useSite } from '../../site/SiteContext'
 
 export default function HomePage() {
@@ -11,9 +11,9 @@ export default function HomePage() {
   const hero = {
     title: t('heroTitle') || content.hero.title,
     text: t('heroText') || content.hero.text,
-    button: t('heroButton') || content.hero.button,
   }
   const currentProjects = categories.projects.items.filter((item) => item.status === 'current')
+  const homeProjects = currentProjects.length ? currentProjects : categories.projects.items.slice(0, 3)
   const photos = visibleGallery(content.gallery).slice(0, 6)
 
   return (
@@ -26,9 +26,11 @@ export default function HomePage() {
           <p className="s-hero-text">{hero.text}</p>
           <div className="s-hero-actions">
             <a href={SUMMER_CAMP_FORM_URL} target="_blank" rel="noopener noreferrer" className="s-btn s-btn--primary s-btn--lg">
-              {hero.button}
+              {text.campForm}
             </a>
-            <Link to="/programs" className="s-btn s-btn--light s-btn--lg">{text.exploreProgrammes}</Link>
+            <a href={REGISTER_FORM_URL} target="_blank" rel="noopener noreferrer" className="s-btn s-btn--light s-btn--lg">
+              {text.schoolForm}
+            </a>
           </div>
         </div>
       </section>
@@ -68,20 +70,20 @@ export default function HomePage() {
       <section className="s-section s-wrap">
         <div className="s-section-head s-section-head--row">
           <div>
-            <h2>{t('youthTitle')}</h2>
+            <h2>{currentProjects.length ? t('youthTitle') : text.projects}</h2>
             <p>{text.projectsIntro}</p>
           </div>
           <Link to="/projects" className="s-link">{text.seeAll} →</Link>
         </div>
-        <div className="s-grid s-grid--2">
-          {currentProjects.map((item) => (
+        <div className={`s-grid ${homeProjects.length === 2 ? 's-grid--2' : 's-grid--3'}`}>
+          {homeProjects.map((item) => (
             <Card
               key={item.slug}
               to={`/projects/${item.slug}`}
               image={item.image}
               logo={item.logo}
               title={t(item.t)}
-              badge={text.current}
+              badge={text[item.status]}
               cta={text.learnMore}
             />
           ))}

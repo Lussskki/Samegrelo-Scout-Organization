@@ -7,21 +7,23 @@
 
 
 :root {
-  /* warm scouting palette: forest green, campfire ochre, parchment and bark brown */
-  --s-brand: #2f5233;
-  --s-brand-dark: #1f3823;
-  --s-brand-soft: #dcdcb8;
-  --s-gold: #d08a2c;
-  --s-gold-hover: #e09d3d;
-  --s-rust: #a5481f;
-  --s-ink: #2b2118;
-  --s-muted: #5e4e3d;
-  --s-line: #d3c09a;
-  --s-bg: #ece0c5;
-  --s-tint: #e2d2ae;
-  --s-surface: #f3e9d2;
-  --s-on-dark: #f3e6c8;
-  --s-bark: #2e241a;
+  /* scouting palette v3: deep pine green, campfire orange, khaki and canvas */
+  --s-brand: #1f5130;
+  --s-brand-dark: #12321d;
+  --s-brand-soft: #d6dcb6;
+  --s-gold: #e5871c;
+  --s-gold-hover: #f39a33;
+  --s-rust: #b4471b;
+  --s-ink: #1f2419;
+  --s-muted: #4f5440;
+  --s-line: #cbbd93;
+  --s-bg: #f0e6cc;
+  --s-tint: #e3d6ad;
+  --s-surface: #f8f0dc;
+  --s-on-dark: #f6ecd2;
+  --s-bark: #0f2417;
+  --s-khaki: #b9a46a;
+  --s-fleur: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 3C24 13 23.5 25 28 34h8c4.5-9 4-21-4-31zM27 36c-9 0-17-6-17-14 0-6 6-8 10-4-6 0-6 8 2 10 3 1 5 3 5 8zm10 0c9 0 17-6 17-14 0-6-6-8-10-4 6 0 6 8-2 10-3 1-5 3-5 8zM19 36h26v5H19zm9 5c-2 9-6 13-10 17h28c-4-4-8-8-10-17z'/%3E%3C/svg%3E");
   --s-radius: 0;
   --s-radius-sm: 0;
   --s-shadow: 0 6px 18px rgba(46, 36, 26, 0.12);
@@ -1616,4 +1618,204 @@ body {
     grid-template-columns: 1fr;
     justify-items: start;
   }
+}
+
+/* =================== THEME V3: header, emblems, motion =================== */
+.s-header {
+  background: var(--s-brand-dark);
+  border-bottom: 3px solid var(--s-gold);
+}
+
+.site .s-logo,
+.site .s-nav-link {
+  color: var(--s-on-dark);
+}
+
+.site .s-nav-link:hover,
+.site .s-nav-link.is-active {
+  color: var(--s-gold-hover);
+  background: rgba(246, 236, 210, 0.08);
+  box-shadow: inset 0 -3px 0 var(--s-gold);
+}
+
+.site .s-header .s-btn--ghost {
+  border-color: var(--s-on-dark);
+  color: var(--s-on-dark);
+}
+
+.site .s-header .s-btn--ghost:hover {
+  background: rgba(246, 236, 210, 0.12);
+}
+
+.site .s-header .s-btn--primary {
+  background: var(--s-gold);
+  color: var(--s-ink);
+}
+
+.site .s-header .s-btn--primary:hover {
+  background: var(--s-gold-hover);
+}
+
+.site .s-lang,
+.site .s-burger,
+.site .s-call {
+  background: transparent;
+  border-color: rgba(246, 236, 210, 0.35);
+  color: var(--s-on-dark);
+}
+
+@media (max-width: 1180px) {
+  .s-nav {
+    background: var(--s-brand-dark);
+  }
+}
+
+/* fleur emblem: a small campfire coloured badge before section titles */
+.s-section-head h2,
+.site .s-h2,
+.s-article-block > h2 {
+  position: relative;
+  padding-left: 40px;
+}
+
+.s-section-head h2::before,
+.site .s-h2::before,
+.s-article-block > h2::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 28px;
+  height: 28px;
+  transform: translateY(-50%);
+  background: var(--s-gold);
+  -webkit-mask: var(--s-fleur) center / contain no-repeat;
+  mask: var(--s-fleur) center / contain no-repeat;
+}
+
+/* big faint emblem in the hero and footer */
+.s-hero::before,
+.s-footer::before {
+  content: '';
+  position: absolute;
+  pointer-events: none;
+  background: var(--s-on-dark);
+  -webkit-mask: var(--s-fleur) center / contain no-repeat;
+  mask: var(--s-fleur) center / contain no-repeat;
+}
+
+.s-hero::before {
+  z-index: 1;
+  right: 5%;
+  bottom: 8%;
+  width: min(30vw, 320px);
+  aspect-ratio: 1;
+  opacity: 0.14;
+  animation: s-sway 9s ease-in-out infinite;
+}
+
+.s-footer {
+  position: relative;
+  overflow: hidden;
+  background: var(--s-bark);
+  border-top: 4px solid var(--s-gold);
+}
+
+.s-footer::before {
+  right: -40px;
+  top: 20px;
+  width: 260px;
+  aspect-ratio: 1;
+  opacity: 0.05;
+}
+
+/* rope stripe between sections */
+.s-section--tint {
+  background:
+    linear-gradient(90deg, var(--s-khaki) 0 12px, transparent 12px 20px) top / 20px 4px repeat-x,
+    var(--s-tint);
+}
+
+/* eyebrow and badges in campfire orange */
+.site .s-eyebrow,
+.s-badge {
+  background: var(--s-gold);
+  color: var(--s-ink);
+}
+
+/* cards: lift and slow photo zoom */
+.site .s-card {
+  border-top: 4px solid var(--s-brand);
+  transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
+}
+
+.site .s-card:hover {
+  transform: translateY(-6px);
+  border-top-color: var(--s-gold);
+}
+
+.s-card-media img,
+.s-photo-strip-item img,
+.s-masonry-item img {
+  transition: transform 0.8s ease;
+}
+
+.site .s-card:hover .s-card-media img,
+.s-photo-strip-item:hover img,
+.s-masonry-item:hover img {
+  transform: scale(1.06);
+}
+
+.site .s-card-media--logo img,
+.site .s-card:hover .s-card-media--logo img {
+  transform: none;
+}
+
+/* hero text comes in on load */
+.s-hero-inner > *,
+.s-page-hero-inner > * {
+  animation: s-rise 0.8s ease both;
+}
+
+.s-hero-inner > :nth-child(2),
+.s-page-hero-inner > :nth-child(2) { animation-delay: 0.12s; }
+.s-hero-inner > :nth-child(3) { animation-delay: 0.24s; }
+.s-hero-inner > :nth-child(4) { animation-delay: 0.36s; }
+
+/* blocks fade up as they scroll into view (class added by SiteLayout) */
+.s-reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.s-reveal.is-in {
+  opacity: 1;
+  transform: none;
+}
+
+@keyframes s-rise {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes s-sway {
+  0%, 100% { transform: rotate(-4deg); }
+  50% { transform: rotate(4deg); }
+}
+
+@media (max-width: 640px) {
+  .s-hero::before {
+    width: 140px;
+    right: -20px;
+    top: 12%;
+    bottom: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .s-reveal { opacity: 1; transform: none; transition: none; }
+  .s-hero::before,
+  .s-hero-inner > *,
+  .s-page-hero-inner > * { animation: none; }
 }

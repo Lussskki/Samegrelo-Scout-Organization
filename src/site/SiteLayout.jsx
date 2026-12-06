@@ -71,6 +71,36 @@ export default function SiteLayout() {
     window.scrollTo({ top: 0, behavior: 'instant' })
   }, [location.pathname, location.hash])
 
+  // Cards and blocks fade up when they scroll into view.
+  useEffect(() => {
+    if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      return undefined
+    }
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-in')
+          observer.unobserve(entry.target)
+        }
+      })
+    }, { rootMargin: '0px 0px -8% 0px' })
+
+    const frame = window.requestAnimationFrame(() => {
+      document
+        .querySelectorAll('.s-main .s-section-head, .s-main .s-card, .s-main .s-article-block, .s-main .s-panel, .s-main .s-steps li, .s-main .s-photo-strip-item, .s-main .s-masonry-item, .s-main .s-cta-band')
+        .forEach((element) => {
+          element.classList.add('s-reveal')
+          observer.observe(element)
+        })
+    })
+
+    return () => {
+      window.cancelAnimationFrame(frame)
+      observer.disconnect()
+    }
+  }, [location.pathname, content, lang])
+
   // Each page gets its own browser tab title, taken from its main heading.
   useEffect(() => {
     const frame = window.requestAnimationFrame(() => {

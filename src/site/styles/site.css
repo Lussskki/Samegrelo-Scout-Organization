@@ -23,7 +23,7 @@
   --s-on-dark: #f6ecd2;
   --s-bark: #0f2417;
   --s-khaki: #b9a46a;
-  --s-fleur: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 3C24 13 23.5 25 28 34h8c4.5-9 4-21-4-31zM27 36c-9 0-17-6-17-14 0-6 6-8 10-4-6 0-6 8 2 10 3 1 5 3 5 8zm10 0c9 0 17-6 17-14 0-6-6-8-10-4 6 0 6 8-2 10-3 1-5 3-5 8zM19 36h26v5H19zm9 5c-2 9-6 13-10 17h28c-4-4-8-8-10-17z'/%3E%3C/svg%3E");
+  --s-fleur: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 2C26 10 24 20 27 30c1 3 3 5 5 6 2-1 4-3 5-6 3-10 1-20-5-28zM27 35C22 26 12 22 6 28c-4 5 0 12 6 10-3-2-3-7 2-8 5-1 10 3 12 8zm10 0c5-9 15-13 21-7 4 5 0 12-6 10 3-2 3-7-2-8-5-1-10 3-12 8zM18 38h28v5H18zm10 5 4 13 4-13zm-8 0c0 6-4 9-8 10 6 1 12-2 14-10zm24 0c0 6 4 9 8 10-6 1-12-2-14-10z'/%3E%3C/svg%3E");
   --s-radius: 0;
   --s-radius-sm: 0;
   --s-shadow: 0 6px 18px rgba(46, 36, 26, 0.12);
@@ -1729,11 +1729,9 @@ body {
   opacity: 0.05;
 }
 
-/* rope stripe between sections */
+/* khaki line between sections */
 .s-section--tint {
-  background:
-    linear-gradient(90deg, var(--s-khaki) 0 12px, transparent 12px 20px) top / 20px 4px repeat-x,
-    var(--s-tint);
+  border-top: 3px solid var(--s-khaki);
 }
 
 /* eyebrow and badges in campfire orange */
